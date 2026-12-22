@@ -14,6 +14,8 @@ Finding them
                           against the ModelSEED database and thermodynamics, and the metabolites
                           the members pass around it
     conformal_cycle       the cycle inside a given flux distribution, if any (one LP)
+    remove_flux_loops     a flux distribution less its internal loops (one LP). These loops make
+                          nothing; they are not the energy-generating cycles of the rest of this file
 
 Removing them -- tried on the nine members of the codiffusion day-174 cycle and on the whole
 88-member community (pilots/energy_cycles/README.md has the numbers):
@@ -401,6 +403,68 @@ def canonical_copy(model, threads=None):
         for p, v in params.items():
             setattr(work.solver.problem.Params, p, v)
     return reset_start(work, threads)
+
+
+def remove_flux_loops(model, solution, keep=()):
+    """`solution` without its thermodynamically infeasible internal loops: sets of reactions that
+    carry flux round a circle with no net conversion, inside a member or between members through
+    the shared compartment. An FBA optimum may hold any amount of them, because they cost nothing.
+    A simplex optimum (a vertex) holds one only when a reaction of the loop sits at its bound, so
+    most need no repair; an interior-point solve without crossover is mostly loop flux.
+
+    CycleFreeFlux (Desouki et al. 2015, doi:10.1093/bioinformatics/btv096), one LP: the boundary
+    reactions, the reactions in `keep` and the objective hold their fluxes, every other reaction
+    keeps its direction and may only shrink, and the total flux is minimised. So the result is the
+    input less its loops; no flux is rerouted. Every constraint row of the model stays in force.
+
+    An energy-generating cycle is not removed: it makes ATP that growth uses, so it is not free of
+    net conversion. Test for those with energy_from_nothing, remove them with orient_community.
+
+    keep     ids of reactions to hold as well (the member biomass reactions, for example)
+
+    Returns a cobra Solution. `loops_removed` on it is {reaction id: (flux before, flux after)};
+    every other flux is the input's own value, bit for bit, and with no loop in the input all are.
+    When the solver finds no optimum with the fluxes held exactly, windows of 1e-7 and then 1e-6
+    are tried; only changes above 1e-5 and 1e-4 then count as loops (1e-6 otherwise). When those
+    fail too, the input comes back with loops_removed None and a warning."""
+    from cobra import Solution
+    from cobra.core.solution import get_solution
+    from cobra.util.solver import linear_reaction_coefficients
+
+    before = solution.fluxes
+    held = set(keep) | {rxn.id for rxn in linear_reaction_coefficients(model)}
+    out = Solution(solution.objective_value, solution.status, before.copy(),
+                   solution.reduced_costs, solution.shadow_prices)
+    for eps, tol in ((0.0, 1e-6), (1e-7, 1e-5), (1e-6, 1e-4)):
+        with model:
+            shrink = []
+            for rxn in model.reactions:
+                v, (lb, ub) = before[rxn.id], rxn.bounds
+                if rxn.boundary or rxn.id in held:
+                    lo, hi = max(v - eps, lb), min(v + eps, ub)
+                elif v >= 0:
+                    lo, hi = max(0.0, lb), min(v + eps, ub)
+                    shrink.append(rxn.forward_variable)
+                else:
+                    lo, hi = max(v - eps, lb), min(0.0, ub)
+                    shrink.append(rxn.reverse_variable)
+                # a flux may sit outside its bound by the solver's tolerance
+                rxn.bounds = (lo, hi) if lo <= hi else (min(max(v, lb), ub),) * 2
+            model.objective = model.problem.Objective(Zero, direction="min", sloppy=True)
+            model.objective.set_linear_coefficients({var: 1.0 for var in shrink})
+            model.slim_optimize()
+            if model.solver.status != "optimal":
+                continue
+            after = get_solution(model).fluxes
+        changed = after.index[(before[after.index] - after).abs() > tol]
+        out.loops_removed = {rid: (float(before[rid]), float(after[rid])) for rid in changed}
+        for rid, (_, v) in out.loops_removed.items():
+            out.fluxes[rid] = v
+        return out
+    logger.warning("%s: the internal flux loops could not be removed (no optimum); the fluxes are the "
+                   "solver's own and may hold loops.", model.id)
+    out.loops_removed = None
+    return out
 
 
 def robust_pfba(model, canonical=False, threads=None):
