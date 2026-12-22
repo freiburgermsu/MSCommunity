@@ -295,7 +295,12 @@ class CommunityProblem:
 
 @dataclass
 class LPInstance:
-    """A per-sample / per-condition variation of the shared community problem."""
+    """A per-sample / per-condition variation of the shared community problem.
+
+    The batched backends return each solver's own optimum: unlike MSCommunity.run_fba, they do not
+    take internal flux loops out. Growth and exchanges are not affected; before reading internal or
+    member transport fluxes, set pfba=True where the backend supports it, or pass the solution
+    through commcycles.remove_flux_loops."""
 
     id: str
     bounds: Mapping[str, Tuple[float, float]] = field(default_factory=dict)

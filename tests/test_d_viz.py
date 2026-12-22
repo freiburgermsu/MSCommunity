@@ -45,7 +45,7 @@ class _StubCommunity:
         self.abundances_set, self.printing = True, False
         self.objective_calls = []
 
-    def run_fba(self, media=None, pfba=False, fva_reactions=None):
+    def run_fba(self, media=None, pfba=False, fva_reactions=None, loopless=True):
         return self.util.model.optimize()
 
     def set_objective(self, target=None, targets=None, weights=None, minimize=False):

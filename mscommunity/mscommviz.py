@@ -35,8 +35,11 @@ def add_collection_item(met_name, normalized_flux, flux_threshold, ignore_mets,
 
 @staticmethod
 def run_fba(mscommodel, media, pfba=False, fva_reactions=None, ava=False, minMemGrwoth:float=0,
-            compute_interactions=True):
+            compute_interactions=True, loopless=True):
     """Simulate the community, optionally under the SteadyCom member-growth floor.
+
+    `loopless` goes to MSCommunity.run_fba: internal flux loops are taken out of a plain FBA
+    optimum by default.
 
     `minMemGrwoth` defaults to 0, i.e. no floor. Historically this argument
     defaulted to 1 but was applied by assigning an attribute to a cobra
@@ -73,7 +76,7 @@ def run_fba(mscommodel, media, pfba=False, fva_reactions=None, ava=False, minMem
                 mscommodel.util.create_constraint(mscommodel.util.model.problem.Constraint(
                     Zero, name=consName, lb=minMemGrwoth, ub=None), coef=coef)
 
-        sol = mscommodel.run_fba(media, pfba, fva_reactions)
+        sol = mscommodel.run_fba(media, pfba, fva_reactions, loopless=loopless)
         ## the variability range is only meaningful while the floor is installed
         if ava:  return abundance_variability_analysis(mscommodel, media)
 
@@ -87,10 +90,12 @@ def abundance_variability_analysis(mscommodel, media=None):
         variability[mem.id] = {}
         # minimal variability
         mscommodel.set_objective(target=mem.primary_biomass.id, minimize=True)
-        variability[mem.id]["minVar"] = mscommodel.run_fba(media).fluxes[mem.primary_biomass.id]
+        variability[mem.id]["minVar"] = mscommodel.run_fba(
+            media, loopless=False).fluxes[mem.primary_biomass.id]
         # maximal variability
         mscommodel.set_objective(target=mem.primary_biomass.id, minimize=False)
-        variability[mem.id]["maxVar"] = mscommodel.run_fba(media).fluxes[mem.primary_biomass.id]
+        variability[mem.id]["maxVar"] = mscommodel.run_fba(
+            media, loopless=False).fluxes[mem.primary_biomass.id]
     # restore the community biomass objective
     mscommodel.set_objective()
     return variability

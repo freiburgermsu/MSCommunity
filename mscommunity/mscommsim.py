@@ -927,7 +927,7 @@ class MSCommunity:
             obj = self.primary_biomass.forward_variable
             self.util.model.objective = self.util.model.problem.Objective(obj, direction="max")
             ## maximize the community growth
-            sol = self.run_fba(m, pfba=False)
+            sol = self.run_fba(m, pfba=False, loopless=False)
             ### set tradeoff
             biomass = sol.fluxes[self.primary_biomass.id]
             # biomass = sum([sol.fluxes[mem.primary_biomass.id]*mem.abundance for mem in self.members])
@@ -940,7 +940,7 @@ class MSCommunity:
             ## minimize the sum of the absolute differences between the member growths
             obj = sum([mem.primary_biomass.forward_variable**2 for mem in self.members])
             self.util.model.objective = self.util.model.problem.Objective(obj, direction="min")
-            sol = self.run_fba(m, pfba=False)
+            sol = self.run_fba(m, pfba=False, loopless=False)
             # TODO hard-code a subsequent pFBA optimization that fixes biomasses of all members 
             solutions.append(sol)
         return solutions
@@ -1073,13 +1073,13 @@ class MSCommunity:
         # can flag the row as NOT determinism-converged.
         self.pfba_fell_back = False
         try:
-            sol = self.run_fba(None, pfba)
+            sol = self.run_fba(None, pfba, loopless=False)  # only the growths are read
         except Exception as e:
             self._note_fallback(
                 "pFBA failed for %s (%s: %s); falling back to plain LP — this "
                 "row's per-member split is NOT determinism-converged",
                 self.util.model.id, type(e).__name__, e)
-            sol = self.run_fba(None, pfba=False)
+            sol = self.run_fba(None, pfba=False, loopless=False)
         # Determinize the per-member split to the unique strictly-convex-QP optimum
         # while the regularization floors are still installed. No-op on the ~98.8%
         # of cells whose split is already unique; on the flat-face ~1.2% it replaces
@@ -1255,11 +1255,24 @@ class MSCommunity:
         cv = h.getSolution().col_value
         return {m.id: float(cv[vidx[m.primary_biomass.forward_variable.name]]) for m in self.members}
 
-    def run_fba(self, media=None, pfba=False, fva_reactions=None):
+    def run_fba(self, media=None, pfba=False, fva_reactions=None, loopless=True):
+        """Solve the community on `media` (None keeps the current medium) and store the solution.
+
+        pfba      minimise the total flux at the optimum. Such fluxes hold no internal loops.
+        loopless  with pfba=False, take the thermodynamically infeasible internal loops out of the
+                  optimum (commcycles.remove_flux_loops; one more LP). Growth, member growths and
+                  the community's exchanges keep their values; member transport and internal fluxes
+                  that ran in a loop shrink. False returns the solver's own optimum, as before.
+                  Energy-generating cycles are a different fault: see energy_cycles()."""
         # print("pfba =", pfba)
         if media is not None:
             self.util.add_medium(media)
-        return self._set_solution(self.util.run_fba(None, pfba, fva_reactions))
+        solution = self.util.run_fba(None, pfba, fva_reactions)
+        if loopless and not pfba and fva_reactions is None and solution.status == "optimal":
+            from mscommunity.commcycles import remove_flux_loops
+            solution = remove_flux_loops(
+                self.util.model, solution, [m.primary_biomass.id for m in self.members if m.primary_biomass])
+        return self._set_solution(solution)
 
     def _comm_growth(self):
         self.comm_growth = 0

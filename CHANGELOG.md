@@ -48,6 +48,14 @@ User-visible changes to MSCommunity. Commits are on branch `community-energy-cyc
 
 ### Changed
 
+- `MSCommunity.run_fba` takes thermodynamically infeasible internal flux loops out of a plain FBA
+  optimum by default (`loopless=True`; one more LP, `commcycles.remove_flux_loops`). Growth, member
+  growths and the community's exchanges keep their exact values; only fluxes that ran in a loop
+  shrink. `loopless=False` gives the old result. `mscommviz.run_fba` passes the option on.
+  `pfba=True` solutions hold no loops and are not touched. `predict_abundances`, `micom_legacy` and
+  the abundance variability analysis read growths only and skip the step, as do the batched solvers.
+- `build_from_species_models` tests the community for energy-generating cycles by default
+  (`check_energy_cycles=True`; one LP on a copy). It only warns; the model is the same.
 - `micom()` now runs MICOM itself (Diener et al. 2020): taxon-unit bounds, stage 1 max
   sum_m a_m mu_m, stage 2 min sum_m mu_m^2 within the tradeoff, MICOM's crossover and optional
   pFBA. The signature is `micom(media=None, tradeoff=0.5, *, abundances=None, pfba=False,

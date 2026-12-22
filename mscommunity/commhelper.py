@@ -118,7 +118,7 @@ def _warn_merge(record, community_id):
 
 def build_from_species_models(org_models, model_id=None, name=None, abundances=None, standardize=False, MSmodel = False,
                               commkinetics=True, copy_models=True, climit=None, o2limit=None, printing=False,
-                              build_solver="glpk", final_solver=None, check_energy_cycles=False,
+                              build_solver="glpk", final_solver=None, check_energy_cycles=True,
                               shared_bounds="union"):
     """Merges the input list of single species metabolic models into a community metabolic model
 
@@ -133,7 +133,9 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     standardize: bool for whether the exchanges of each member model will be standardized (True) or just aligned.
     check_energy_cycles: bool; test the assembled community for ATP made from nothing
         (commcycles.energy_from_nothing) and warn if it makes any. Members that are clean on their
-        own can close such a cycle through the shared compartment. One LP; off by default.
+        own can close such a cycle through the shared compartment. On by default: one LP, on a copy
+        of the community, so the returned model's solver has not been used. It only warns; the
+        model is the same with and without it.
     shared_bounds: "union" (default) or "first"; the bounds of a reaction id that several members
         bring, which are the shared e0 exchanges (and any reaction wholly in e0). The community has
         one such reaction, so the members' bounds must be reconciled:
@@ -372,7 +374,9 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
 
     if check_energy_cycles:
         from mscommunity.commcycles import energy_from_nothing
-        test = energy_from_nothing(newutl.model, electrons=False, biomass=None)
+        # on a copy: an LP solved on the model itself would leave its basis behind, and the caller's
+        # first solve could then return a different one of several equal optima
+        test = energy_from_nothing(newutl.model.copy(), electrons=False, biomass=None)
         if test["atp_from_nothing"] is None or test["atp_from_nothing"] > 1e-6:
             logger.warning(
                 "The assembled community %s makes %s ATP with every uptake closed, in members %s: an "
