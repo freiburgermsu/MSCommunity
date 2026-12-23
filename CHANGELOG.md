@@ -45,6 +45,13 @@ User-visible changes to MSCommunity. Commits are on branch `community-energy-cyc
   event, including those small clamps, is counted per member in `Trajectory.stats["notes"]`.
 - The `t_start` integration option of `dynamic` and `simulate_models` sets the time of `X0` and
   `S0`. `calibrate_monoculture` uses it to start the simulation at the first measured time.
+- `build_from_species_models(member_probabilities=False)`, for members built from probabilistic
+  genomes (prFBA), whose reactions carry `notes["probability"]`. With `True`, a shared e0 reaction
+  takes the highest of its members' probabilities; a member without a note does not disagree.
+  Differing values are recorded in `notes["shared_id_merge"]["probability"]`, and `True` on members
+  with no probabilities logs a warning. The default `False` merges as before. Either way, each
+  member's own reactions keep their probabilities under the member's index, so prFBA on the
+  community weights them as each member's prFBA does.
 
 ### Changed
 
