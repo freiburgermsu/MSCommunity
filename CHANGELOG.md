@@ -6,6 +6,23 @@ User-visible changes to MSCommunity. Commits are on branch `community-energy-cyc
 
 ### Added
 
+- `mscommunity.commpools`: cell-bound compounds that reconstruction templates leave in the
+  extracellular compartment. A community's members share that compartment, so every species in it
+  can pass between them -- including the quinone/quinol carriers and cytochrome c, which are held in
+  a membrane and have no transporter. Assembled communities therefore move electrons from one member
+  to another through molecules that cannot leave a cell. `cell_bound_species` reports such a pool,
+  `confine_cell_bound` moves the carriers into each member (rewriting the reactions that used them
+  extracellularly and removing the carrier transporters and exchanges that leaves meaningless), and
+  `warn_cell_bound` logs the finding. `MEMBRANE_REDOX_CARRIERS` is the default list, the 14 ModelSEED
+  carriers the GramPos/GramNeg/Archaea v7 templates place extracellularly; pass `compounds` for
+  another set. Exported from the package.
+  - Measured in an H2/CO2-fed bioreactor community: the shared methylmenaquinol pool supplied half of
+    the dominant methanogen's methanogenesis electrons, halving its hydrogen per methane, and one
+    day's parsimonious solve failed until the pool was removed. Confining the carriers in all 618
+    member models of that study changed no member's growth.
+  - A reaction that carries a listed compound across the membrane is removed whole rather than
+    rewritten: rewriting cancels the carrier and leaves anything co-transported with it (a proton,
+    say) crossing the membrane for free.
 - New modules:
   - `mscommunity.commmembers`: member bookkeeping shared by everything below. Which reactions
     belong to which member (`member_reactions`, `reactions_by_member`, `member_transporters`),
@@ -23,6 +40,11 @@ User-visible changes to MSCommunity. Commits are on branch `community-energy-cyc
   - `mscommunity.commdynamic`: multi-species dynamic FBA in two forms, `"members"` (DMMM) and
     `"community_strict"` (one community LP per step), plus `member_model`, `simulate_models` and
     `calibrate_monoculture`.
+- `build_from_species_models(..., confine_cell_bound=True)` applies it to every member before the
+  merge, while each member still has its own extracellular compartment, and records what was moved in
+  `model.notes["confined_cell_bound"]`. **Default False**, so no existing pipeline changes under it;
+  with the default the merge warns whenever it finds such a pool, naming the compounds and the
+  keyword.
 - New `MSCommunity` methods wrapping those modules: `member_table`, `member_uptake_expression`,
   `member_net_exchange`, `cap_member_uptake`, `set_member_maintenance`, `refresh_member_caps`,
   `steadycom`, `calibrate_kappa`, `kappa_sat_coupled`, `composition_profile`, `chemostat`,

@@ -25,3 +25,5 @@ from mscommunity.commcomposition import SteadyComResult, ProfileResult, KappaCal
 from mscommunity.commchemostat import ConcentrationSwitch, SteadyState, SteadyStates
 from mscommunity.commdynamic import Trajectory
 from mscommunity.commmicom import MicomResult
+from mscommunity.commpools import (MEMBRANE_REDOX_CARRIERS, cell_bound_species, confine_cell_bound,
+                                   warn_cell_bound)
