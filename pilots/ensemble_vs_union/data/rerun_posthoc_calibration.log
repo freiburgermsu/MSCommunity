@@ -1,0 +1,14 @@
+stage1
+  P = 0            n   8731  truth grows 0.006
+  0 < P < 0.25     n    502  truth grows 0.086
+  0.25 <= P < 0.5  n    174  truth grows 0.339
+  0.5 <= P < 0.75  n    145  truth grows 0.51
+  0.75 <= P < 1    n     86  truth grows 0.837
+  P = 1            n     52  truth grows 0.865
+stage2
+  P = 0            n  10672  truth grows 0.005
+  0 < P < 0.25     n   1304  truth grows 0.094
+  0.25 <= P < 0.5  n    424  truth grows 0.344
+  0.5 <= P < 0.75  n    305  truth grows 0.485
+  0.75 <= P < 1    n    171  truth grows 0.749
+  P = 1            n     44  truth grows 0.955

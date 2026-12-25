@@ -1,0 +1,34 @@
+modelseedpy 0.4.3
+Set parameter Username
+Set parameter LicenseID to value 2806771
+Academic license - for non-commercial use only - expires 2027-04-14
+Set parameter Threads to value 1
+No gapfilling solution found before filtering for Etho activating ATPM_c0
+No gapfilling solution found before filtering for mal-L activating ATPM_c0
+No gapfilling solution found before filtering for H2.SO4 activating ATPM_c0
+No gapfilling solution found before filtering for empty activating ATPM_c0
+No gapfilling solution found before filtering for Light activating ATPM_c0
+No gapfilling solution found before filtering for ANME activating ATPM_c0
+No gapfilling solution found before filtering for Methane activating ATPM_c0
+/home/freiburger/Documents/prFBA/region_validation/picrust2_comparison/scripts/phenotype_arm.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/ModelSEEDDatabase-e8446e3e/Media/KBaseMedia.cpd' mode='r' encoding='UTF-8'>
+  cpds = [l.strip() for l in open(KB_COMPLETE_CPD) if l.strip()]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/MSCommunity/pilots/ensemble_vs_union/build_members.py:108: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/MSCommunity/pilots/ensemble_vs_union/data/identity/grampos_fc4b8e2d2245d536.json' mode='r' encoding='UTF-8'>
+  new = json.load(open(os.path.join(REC_DIR, f"{tk}_{dig}.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/freiburger/Documents/MSCommunity/pilots/ensemble_vs_union/build_members.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/freiburger/Documents/prFBA/gem_flux_validation/data/main/rows/2151.16.json' mode='r' encoding='UTF-8'>
+  old = json.load(open(os.path.join(HD, "rows", f"{gid}.json")))["models"][dig]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+{
+ "genome_id": "2151.16",
+ "template": "grampos",
+ "digest": "fc4b8e2d2245d536",
+ "checks": {
+  "final_rxns": true,
+  "gapfill_new_rxn": true,
+  "gapfill_sinks": true,
+  "biolog": true,
+  "glucose": true
+ },
+ "pass": true
+}

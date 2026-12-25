@@ -1,0 +1,35 @@
+
+== stage 1, all: n = 30
+  dJ (ens - union): mean +0.0159 ['-0.1040', '0.1268'], median +0.0000, p 0.648, ens>union 0.40, ties 0.20 -> not resolved
+  J ens median 0.4365079365079365, J union median 0.3196428571428571
+  Brier union - ens: mean +0.0338 ['0.0187', '0.0501']
+  error_flag_auroc: 0.846044150974096 CI [0.8027606562469857, 0.8796596043380533] (cells 9690, pos 513)
+  truth_auroc_ens: 0.9138695270840058 CI [0.8748706095838754, 0.9520539875373095] (cells 9690, pos 342)
+  truth_auroc_union: 0.8148088717729283 CI [0.7567664025991265, 0.8756500063200162] (cells 9690, pos 342)
+
+== stage 1, n = 1: n = 10
+  dJ (ens - union): mean -0.0375 ['-0.3241', '0.1998'], median +0.0000, p 1, ens>union 0.30, ties 0.40 -> not resolved
+  J ens median 0.3392857142857143, J union median 0.37142857142857144
+  Brier union - ens: mean +0.0095 ['-0.0052', '0.0257']
+  error_flag_auroc: 0.8920418378566055 CI [0.7809552886898704, 0.9592295540162838] (cells 3230, pos 88)
+  truth_auroc_ens: 0.9286726851016837 CI [0.852997287522604, 0.9757493570259528] (cells 3230, pos 101)
+  truth_auroc_union: 0.8038914150283677 CI [0.720800916424037, 0.8815387247820836] (cells 3230, pos 101)
+
+== stage 1, n >= 2: n = 20
+  dJ (ens - union): mean +0.0426 ['-0.0697', '0.1522'], median +0.0000, p 0.557, ens>union 0.45, ties 0.10 -> not resolved
+  J ens median 0.4444444444444444, J union median 0.3001811594202899
+  Brier union - ens: mean +0.0460 ['0.0269', '0.0674']
+  error_flag_auroc: 0.8375105999317706 CI [0.7894563953978068, 0.8784561634951035] (cells 6460, pos 425)
+  truth_auroc_ens: 0.9078850184049817 CI [0.8621587435882603, 0.9588583559979168] (cells 6460, pos 241)
+  truth_auroc_union: 0.8182530579892032 CI [0.7392048232035197, 0.9065986146554867] (cells 6460, pos 241)
+
+== stage 2, pairs: n = 40
+  dJ (ens - union): mean +0.0140 ['-0.0640', '0.0986'], median +0.0232, p 0.722, ens>union 0.53, ties 0.05 -> not resolved
+  J ens median 0.3333333333333333, J union median 0.3262411347517731
+  Brier union - ens: mean +0.0574 ['0.0398', '0.0760']
+  error_flag_auroc: 0.8817486611718633 CI [0.8596835814248055, 0.9035183332234877] (cells 12920, pos 1121)
+  truth_auroc_ens: 0.9314203201806277 CI [0.9081779952215996, 0.9526538224367941] (cells 12920, pos 637)
+  truth_auroc_union: 0.8486882036677922 CI [0.8138022788315566, 0.885379755141834] (cells 12920, pos 637)
+  LOO mean dJ range [-0.010316317231470973, 0.05089711825501206]
+  glucose |log2| union vs ens: {'n': 40, 'mean': 0.09423466977777306, 'median': 0.014742017651891644, 'mean_ci': [0.012132374055690924, 0.1889758713039832], 'wilcoxon_p': 0.0918240616483672, 'frac_pos': 0.625, 'frac_zero': 0.0, 'verdict': 'ensemble better'}
+  interaction totals {'emergent': {'truth': 18, 'union': 34, 'ens': 9, 'union_tp': 0, 'ens_tp': 0}, 'feedfail': {'truth': 176, 'union': 210, 'ens': 71, 'union_tp': 61, 'ens_tp': 39}}

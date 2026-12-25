@@ -1,0 +1,1 @@
+{"genome_id": "2151.16", "template": "grampos", "digest": "fc4b8e2d2245d536", "checks": {"final_rxns": true, "gapfill_new_rxn": true, "gapfill_sinks": true, "biolog": true, "glucose": true}, "pass": true}

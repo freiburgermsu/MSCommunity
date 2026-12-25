@@ -1,0 +1,12 @@
+== all: Hamming union 0.0529, consensus 0.0251, union - cons +0.0279 CI [0.011455108359133128, 0.04447884416924664]; cons better 0.67, tie 0.17
+   growth-set sizes (median): truth 9.0, union 15.0, consensus 8.0
+   union FP 401 FN 112 | consensus FP 92 FN 151 | truth positives 342 of 9690 cells
+   cells with 0<P<1: 907 (9.4%); union error rate there 0.421 vs 0.015 where P is 0 or 1; share of union errors inside: 0.74
+== n1: Hamming union 0.0272, consensus 0.0254, union - cons +0.0019 CI [-0.021981424148606807, 0.022291021671826627]; cons better 0.30, tie 0.40
+   growth-set sizes (median): truth 11.0, union 10.0, consensus 9.0
+   union FP 50 FN 38 | consensus FP 47 FN 35 | truth positives 101 of 3230 cells
+   cells with 0<P<1: 272 (8.4%); union error rate there 0.268 vs 0.005 where P is 0 or 1; share of union errors inside: 0.83
+== n2plus: Hamming union 0.0658, consensus 0.0249, union - cons +0.0409 CI [0.02260061919504644, 0.062074303405572746]; cons better 0.85, tie 0.05
+   growth-set sizes (median): truth 9.0, union 16.5, consensus 7.0
+   union FP 351 FN 74 | consensus FP 45 FN 116 | truth positives 241 of 6460 cells
+   cells with 0<P<1: 635 (9.8%); union error rate there 0.487 vs 0.020 where P is 0 or 1; share of union errors inside: 0.73

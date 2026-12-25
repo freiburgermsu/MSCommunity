@@ -1,0 +1,9 @@
+== all (n = 40): Hamming union 0.0868, consensus 0.0403, union - cons +0.0464 [+0.0276, +0.0660], cons better 0.72
+   sizes {'n_truth': 17.0, 'n_union': 35.0, 'n_cons': 9.0}; {'fp_u': 979, 'fn_u': 142, 'fp_c': 202, 'fn_c': 319}
+   uncertain cells 2204 of 12920 (17.1%); union errors inside 955 of 1121
+== both_n1 (n = 4): Hamming union 0.0341, consensus 0.0565, union - cons -0.0224 [-0.0697, +0.0070], cons better 0.25
+   sizes {'n_truth': 17.0, 'n_union': 17.5, 'n_cons': 28.5}; {'fp_u': 16, 'fn_u': 28, 'fp_c': 58, 'fn_c': 15}
+   uncertain cells 170 of 1292 (13.2%); union errors inside 37 of 44
+== any_n2plus (n = 36): Hamming union 0.0926, consensus 0.0385, union - cons +0.0541 [+0.0358, +0.0730], cons better 0.78
+   sizes {'n_truth': 17.0, 'n_union': 36.5, 'n_cons': 8.5}; {'fp_u': 963, 'fn_u': 114, 'fp_c': 144, 'fn_c': 304}
+   uncertain cells 2034 of 11628 (17.5%); union errors inside 918 of 1077

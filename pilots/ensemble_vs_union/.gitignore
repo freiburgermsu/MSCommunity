@@ -1,0 +1,2 @@
+# genomes fetched from BV-BRC by build_members.py; it fetches them again when needed
+cache/

@@ -1,0 +1,356 @@
+{
+ "rows": [
+  {
+   "genome_id": "103891.3",
+   "stratum": "1",
+   "ham_union": 0.04024767801857585,
+   "ham_cons": 0.006191950464396285,
+   "n_truth": 27,
+   "n_union": 18,
+   "n_cons": 29
+  },
+  {
+   "genome_id": "105841.130",
+   "stratum": "2",
+   "ham_union": 0,
+   "ham_cons": 0.021671826625386997,
+   "n_truth": 12,
+   "n_union": 12,
+   "n_cons": 5
+  },
+  {
+   "genome_id": "1119529.9",
+   "stratum": "1",
+   "ham_union": 0.006191950464396285,
+   "ham_cons": 0.006191950464396285,
+   "n_truth": 14,
+   "n_union": 12,
+   "n_cons": 12
+  },
+  {
+   "genome_id": "1280637.5",
+   "stratum": "2",
+   "ham_union": 0.07120743034055728,
+   "ham_cons": 0.06191950464396285,
+   "n_truth": 32,
+   "n_union": 23,
+   "n_cons": 20
+  },
+  {
+   "genome_id": "1323948.3",
+   "stratum": "1",
+   "ham_union": 0.009287925696594427,
+   "ham_cons": 0.009287925696594427,
+   "n_truth": 1,
+   "n_union": 4,
+   "n_cons": 4
+  },
+  {
+   "genome_id": "135079.3",
+   "stratum": "2",
+   "ham_union": 0.08359133126934984,
+   "ham_cons": 0.021671826625386997,
+   "n_truth": 19,
+   "n_union": 34,
+   "n_cons": 16
+  },
+  {
+   "genome_id": "1399876.114",
+   "stratum": ">=3",
+   "ham_union": 0.08668730650154799,
+   "ham_cons": 0.015479876160990712,
+   "n_truth": 3,
+   "n_union": 31,
+   "n_cons": 2
+  },
+  {
+   "genome_id": "157225.5",
+   "stratum": ">=3",
+   "ham_union": 0.10526315789473684,
+   "ham_cons": 0.06501547987616099,
+   "n_truth": 37,
+   "n_union": 13,
+   "n_cons": 20
+  },
+  {
+   "genome_id": "1606.88",
+   "stratum": ">=3",
+   "ham_union": 0.17956656346749225,
+   "ham_cons": 0.02476780185758514,
+   "n_truth": 6,
+   "n_union": 64,
+   "n_cons": 10
+  },
+  {
+   "genome_id": "1705727.3",
+   "stratum": ">=3",
+   "ham_union": 0.0804953560371517,
+   "ham_cons": 0.0030959752321981426,
+   "n_truth": 7,
+   "n_union": 33,
+   "n_cons": 6
+  },
+  {
+   "genome_id": "1872398.11",
+   "stratum": ">=3",
+   "ham_union": 0.15789473684210525,
+   "ham_cons": 0.04643962848297214,
+   "n_truth": 19,
+   "n_union": 70,
+   "n_cons": 8
+  },
+  {
+   "genome_id": "2041044.12",
+   "stratum": "2",
+   "ham_union": 0.08359133126934984,
+   "ham_cons": 0.03715170278637771,
+   "n_truth": 4,
+   "n_union": 25,
+   "n_cons": 8
+  },
+  {
+   "genome_id": "2151.16",
+   "stratum": "1",
+   "ham_union": 0.0030959752321981426,
+   "ham_cons": 0.0030959752321981426,
+   "n_truth": 1,
+   "n_union": 0,
+   "n_cons": 0
+  },
+  {
+   "genome_id": "2748865.3",
+   "stratum": "2",
+   "ham_union": 0.021671826625386997,
+   "ham_cons": 0.006191950464396285,
+   "n_truth": 14,
+   "n_union": 11,
+   "n_cons": 12
+  },
+  {
+   "genome_id": "2763033.3",
+   "stratum": "1",
+   "ham_union": 0,
+   "ham_cons": 0.006191950464396285,
+   "n_truth": 1,
+   "n_union": 1,
+   "n_cons": 1
+  },
+  {
+   "genome_id": "2850322.3",
+   "stratum": "2",
+   "ham_union": 0.1393188854489164,
+   "ham_cons": 0.043343653250773995,
+   "n_truth": 16,
+   "n_union": 51,
+   "n_cons": 2
+  },
+  {
+   "genome_id": "2872177.12",
+   "stratum": ">=3",
+   "ham_union": 0.02476780185758514,
+   "ham_cons": 0.015479876160990712,
+   "n_truth": 9,
+   "n_union": 17,
+   "n_cons": 4
+  },
+  {
+   "genome_id": "2933922.3",
+   "stratum": "1",
+   "ham_union": 0.01238390092879257,
+   "ham_cons": 0.01238390092879257,
+   "n_truth": 6,
+   "n_union": 4,
+   "n_cons": 4
+  },
+  {
+   "genome_id": "2935859.4",
+   "stratum": "2",
+   "ham_union": 0.0030959752321981426,
+   "ham_cons": 0.0030959752321981426,
+   "n_truth": 2,
+   "n_union": 3,
+   "n_cons": 1
+  },
+  {
+   "genome_id": "2969628.3",
+   "stratum": "2",
+   "ham_union": 0.006191950464396285,
+   "ham_cons": 0.01238390092879257,
+   "n_truth": 13,
+   "n_union": 15,
+   "n_cons": 9
+  },
+  {
+   "genome_id": "2996787.3",
+   "stratum": "2",
+   "ham_union": 0.043343653250773995,
+   "ham_cons": 0.02786377708978328,
+   "n_truth": 5,
+   "n_union": 15,
+   "n_cons": 4
+  },
+  {
+   "genome_id": "3015208.5",
+   "stratum": "2",
+   "ham_union": 0.034055727554179564,
+   "ham_cons": 0.006191950464396285,
+   "n_truth": 1,
+   "n_union": 10,
+   "n_cons": 1
+  },
+  {
+   "genome_id": "3136281.3",
+   "stratum": ">=3",
+   "ham_union": 0.006191950464396285,
+   "ham_cons": 0.0030959752321981426,
+   "n_truth": 2,
+   "n_union": 4,
+   "n_cons": 1
+  },
+  {
+   "genome_id": "3153602.3",
+   "stratum": "1",
+   "ham_union": 0.043343653250773995,
+   "ham_cons": 0.058823529411764705,
+   "n_truth": 9,
+   "n_union": 9,
+   "n_cons": 14
+  },
+  {
+   "genome_id": "3154576.4",
+   "stratum": "1",
+   "ham_union": 0.04953560371517028,
+   "ham_cons": 0.009287925696594427,
+   "n_truth": 13,
+   "n_union": 11,
+   "n_cons": 10
+  },
+  {
+   "genome_id": "3230362.3",
+   "stratum": "1",
+   "ham_union": 0.034055727554179564,
+   "ham_cons": 0.11764705882352941,
+   "n_truth": 15,
+   "n_union": 22,
+   "n_cons": 31
+  },
+  {
+   "genome_id": "3391614.4",
+   "stratum": ">=3",
+   "ham_union": 0.021671826625386997,
+   "ham_cons": 0.0030959752321981426,
+   "n_truth": 9,
+   "n_union": 16,
+   "n_cons": 10
+  },
+  {
+   "genome_id": "422442.4",
+   "stratum": "1",
+   "ham_union": 0.07430340557275542,
+   "ham_cons": 0.02476780185758514,
+   "n_truth": 14,
+   "n_union": 32,
+   "n_cons": 8
+  },
+  {
+   "genome_id": "604330.71",
+   "stratum": ">=3",
+   "ham_union": 0.01238390092879257,
+   "ham_cons": 0.009287925696594427,
+   "n_truth": 5,
+   "n_union": 9,
+   "n_cons": 4
+  },
+  {
+   "genome_id": "79881.13",
+   "stratum": ">=3",
+   "ham_union": 0.15479876160990713,
+   "ham_cons": 0.07120743034055728,
+   "n_truth": 26,
+   "n_union": 62,
+   "n_cons": 27
+  }
+ ],
+ "agg": {
+  "all": {
+   "cells": 9690,
+   "fp_u": 401,
+   "fn_u": 112,
+   "fp_c": 92,
+   "fn_c": 151,
+   "unc": 907,
+   "unc_err": 382,
+   "cert_err": 131,
+   "truth_pos": 342
+  },
+  "n1": {
+   "cells": 3230,
+   "fp_u": 50,
+   "fn_u": 38,
+   "fp_c": 47,
+   "fn_c": 35,
+   "unc": 272,
+   "unc_err": 73,
+   "cert_err": 15,
+   "truth_pos": 101
+  },
+  "n2plus": {
+   "cells": 6460,
+   "fp_u": 351,
+   "fn_u": 74,
+   "fp_c": 45,
+   "fn_c": 116,
+   "unc": 635,
+   "unc_err": 309,
+   "cert_err": 116,
+   "truth_pos": 241
+  }
+ },
+ "hamming": {
+  "all": {
+   "n": 30,
+   "union_minus_cons_mean": 0.02786377708978328,
+   "ci": [
+    0.011455108359133128,
+    0.04447884416924664
+   ],
+   "union_mean": 0.052941176470588235,
+   "cons_mean": 0.025077399380804954,
+   "frac_cons_better": 0.6666666666666666,
+   "frac_tie": 0.16666666666666666,
+   "median_n_truth": 9.0,
+   "median_n_union": 15.0,
+   "median_n_cons": 8.0
+  },
+  "n1": {
+   "n": 10,
+   "union_minus_cons_mean": 0.0018575851393188862,
+   "ci": [
+    -0.021981424148606807,
+    0.022291021671826627
+   ],
+   "union_mean": 0.027244582043343655,
+   "cons_mean": 0.025386996904024767,
+   "frac_cons_better": 0.3,
+   "frac_tie": 0.4,
+   "median_n_truth": 11.0,
+   "median_n_union": 10.0,
+   "median_n_cons": 9.0
+  },
+  "n2plus": {
+   "n": 20,
+   "union_minus_cons_mean": 0.04086687306501548,
+   "ci": [
+    0.02260061919504644,
+    0.062074303405572746
+   ],
+   "union_mean": 0.06578947368421052,
+   "cons_mean": 0.024922600619195046,
+   "frac_cons_better": 0.85,
+   "frac_tie": 0.05,
+   "median_n_truth": 9.0,
+   "median_n_union": 16.5,
+   "median_n_cons": 7.0
+  }
+ }
+}

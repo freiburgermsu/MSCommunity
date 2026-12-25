@@ -1,0 +1,3021 @@
+{
+ "meta": {
+  "salt": "ensvu-v1",
+  "per_stratum": 10,
+  "k_max": 8,
+  "cover": 0.95,
+  "arm": "s16_v4_excl",
+  "tau": 0.02,
+  "K": 100,
+  "n_eligible": 132,
+  "eligible_by_stratum": {
+   "1": 66,
+   "2": 27,
+   ">=3": 39
+  },
+  "excluded_reasons": {
+   "archaea": 5,
+   "truth_gate:sanity_gate": 30,
+   "truth_not_informative": 13,
+   "union_gate:sanity_gate": 8,
+   "union_n_above_k_max": 12
+  }
+ },
+ "organisms": {
+  "2933922.3": {
+   "template": "gramneg",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Cyanobacteriota",
+    "class": "Cyanophyceae",
+    "order": "Leptolyngbyales",
+    "family": "Trichocoleusaceae",
+    "genus": "Trichocoleus",
+    "species": "Trichocoleus sp. AS-A2"
+   },
+   "truth_digest": "3d6595a2518a3b8b",
+   "union": {
+    "reps": [
+     "2692870.3"
+    ],
+    "n": 1,
+    "digest": "7a0c590cdfeba45b",
+    "best_identity": 0.9623
+   },
+   "neighbours": {
+    "n": 75,
+    "total_weight": 13.649894,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 93,
+     "n_neighbours": 75,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2692870.3",
+     "w": 0.223934,
+     "w_raw": 1.0,
+     "identity": 0.9623,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2692876.3",
+     "w": 0.188925,
+     "w_raw": 0.843665,
+     "identity": 0.9589,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2692874.3",
+     "w": 0.188925,
+     "w_raw": 0.843665,
+     "identity": 0.9589,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3088181.4",
+     "w": 0.095235,
+     "w_raw": 0.425283,
+     "identity": 0.9452,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2692827.3",
+     "w": 0.095235,
+     "w_raw": 0.425283,
+     "identity": 0.9452,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2875782.5",
+     "w": 0.080347,
+     "w_raw": 0.358796,
+     "identity": 0.9418,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2607806.3",
+     "w": 0.068467,
+     "w_raw": 0.305746,
+     "identity": 0.9386,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2777964.3",
+     "w": 0.05893,
+     "w_raw": 0.263158,
+     "identity": 0.9356,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.3272
+  },
+  "3153602.3": {
+   "template": "gramneg",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Cyanobacteriota",
+    "class": "Cyanophyceae",
+    "order": "Aerosakkonematales",
+    "family": "Aerosakkonemataceae",
+    "genus": "Microseira",
+    "species": "Microseira sp. BLCC-F43"
+   },
+   "truth_digest": "1fe05b72b687a3a8",
+   "union": {
+    "reps": [
+     "752605.3"
+    ],
+    "n": 1,
+    "digest": "1021bc3cbd7677b1",
+    "best_identity": 0.9795
+   },
+   "neighbours": {
+    "n": 21,
+    "total_weight": 11.285935,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 65,
+     "n_neighbours": 21,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "752605.3",
+     "w": 0.211293,
+     "w_raw": 1.0,
+     "identity": 0.9795,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2995142.3",
+     "w": 0.149642,
+     "w_raw": 0.70822,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "56448.212",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "56459.117",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "129394.129",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "53413.101",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "611301.356",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "743699.8",
+     "w": 0.106511,
+     "w_raw": 0.50409,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.4194
+  },
+  "103891.3": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Negativicutes",
+    "order": "Veillonellales",
+    "family": "Veillonellaceae",
+    "genus": "Veillonella",
+    "species": "Veillonella criceti"
+   },
+   "truth_digest": "ba6a9ece08cc96f3",
+   "union": {
+    "reps": [
+     "1969164.3"
+    ],
+    "n": 1,
+    "digest": "5b83df7a24a73460",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 49,
+    "total_weight": 19.497723,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 95,
+     "n_neighbours": 49,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1969164.3",
+     "w": 0.145429,
+     "w_raw": 1.0,
+     "identity": 0.9828,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1969174.3",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "103892.25",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "562.102057",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2934794.3",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "159268.121",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1969166.3",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9794,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1926307.326",
+     "w": 0.122082,
+     "w_raw": 0.839457,
+     "identity": 0.9794,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.3527
+  },
+  "1119529.9": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Clostridia",
+    "order": "Thermoanaerobacterales",
+    "family": "Thermoanaerobacteraceae",
+    "genus": "Carboxydothermus",
+    "species": "Carboxydothermus ferrireducens"
+   },
+   "truth_digest": "9d44ad354973ec24",
+   "union": {
+    "reps": [
+     "870242.4"
+    ],
+    "n": 1,
+    "digest": "4a1b3b0f7fd36a74",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 48,
+    "total_weight": 1.74956,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 95,
+     "n_neighbours": 48,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "870242.4",
+     "w": 0.849658,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "676965.12",
+     "w": 0.024043,
+     "w_raw": 0.028297,
+     "identity": 0.9116,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3055846.3",
+     "w": 0.023332,
+     "w_raw": 0.027461,
+     "identity": 0.911,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "698762.3",
+     "w": 0.023332,
+     "w_raw": 0.027461,
+     "identity": 0.9075,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3062783.3",
+     "w": 0.020284,
+     "w_raw": 0.023873,
+     "identity": 0.9082,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2572682.3",
+     "w": 0.019882,
+     "w_raw": 0.0234,
+     "identity": 0.9078,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2972948.7",
+     "w": 0.019882,
+     "w_raw": 0.0234,
+     "identity": 0.9078,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2796927.3",
+     "w": 0.019586,
+     "w_raw": 0.023052,
+     "identity": 0.9075,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.6727
+  },
+  "1323948.3": {
+   "template": "gramneg",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Nitrospinota",
+    "class": "Nitrospinia",
+    "order": "Nitrospinales",
+    "family": "Nitrospinaceae",
+    "genus": "Nitrospina",
+    "species": "Nitrospina watsonii"
+   },
+   "truth_digest": "913fe8e668357525",
+   "union": {
+    "reps": [
+     "35801.7"
+    ],
+    "n": 1,
+    "digest": "89abc0eb70f52bf4",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 27,
+    "total_weight": 2.262223,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 97,
+     "n_neighbours": 27,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "35801.7",
+     "w": 0.539448,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2024844.13",
+     "w": 0.097081,
+     "w_raw": 0.179964,
+     "identity": 0.9486,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2026769.22",
+     "w": 0.069099,
+     "w_raw": 0.128093,
+     "identity": 0.9418,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2358456.106",
+     "w": 0.069099,
+     "w_raw": 0.128093,
+     "identity": 0.9418,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1671875.3",
+     "w": 0.069099,
+     "w_raw": 0.128093,
+     "identity": 0.9418,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "77133.14602",
+     "w": 0.058297,
+     "w_raw": 0.108067,
+     "identity": 0.9384,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1628279.3",
+     "w": 0.048938,
+     "w_raw": 0.090718,
+     "identity": 0.9349,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "179109.45",
+     "w": 0.048938,
+     "w_raw": 0.090718,
+     "identity": 0.9349,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.8194
+  },
+  "3230362.3": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Bacilli",
+    "order": "Caryophanales",
+    "family": "Sporolactobacillaceae",
+    "genus": "Sporolactobacillus",
+    "species": "Sporolactobacillus caesalpiniae"
+   },
+   "truth_digest": "43655e058535e78f",
+   "union": {
+    "reps": [
+     "1923877.4"
+    ],
+    "n": 1,
+    "digest": "16ccd26e5c3989b2",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 10,
+    "total_weight": 8.592983,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 92,
+     "n_neighbours": 10,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1923877.4",
+     "w": 0.144809,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1398.51",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2954674.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2954542.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2824910.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "269673.20",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2954709.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2984845.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.8036
+  },
+  "2151.16": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Mycoplasmatota",
+    "class": "Mollicutes",
+    "order": "Entomoplasmatales",
+    "family": "Entomoplasmataceae",
+    "genus": "Mesoplasma",
+    "species": "Mesoplasma florum"
+   },
+   "truth_digest": "fc4b8e2d2245d536",
+   "union": {
+    "reps": [
+     "81459.3"
+    ],
+    "n": 1,
+    "digest": "acfa4e6d7758ebec",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 25,
+    "total_weight": 6.446144,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 93,
+     "n_neighbours": 25,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "81459.3",
+     "w": 0.348297,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "51364.6",
+     "w": 0.104382,
+     "w_raw": 0.299692,
+     "identity": 0.9622,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "669.282",
+     "w": 0.104382,
+     "w_raw": 0.299692,
+     "identity": 0.9622,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "51365.8",
+     "w": 0.104382,
+     "w_raw": 0.299692,
+     "identity": 0.9622,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "40479.11",
+     "w": 0.088505,
+     "w_raw": 0.254107,
+     "identity": 0.9589,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1336238.5",
+     "w": 0.088063,
+     "w_raw": 0.25284,
+     "identity": 0.9553,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1664275.3",
+     "w": 0.088063,
+     "w_raw": 0.25284,
+     "identity": 0.9553,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "40477.61",
+     "w": 0.073925,
+     "w_raw": 0.212248,
+     "identity": 0.9553,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.4454
+  },
+  "3154576.4": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Actinomycetota",
+    "class": "Actinomycetes",
+    "order": "Micromonosporales",
+    "family": "Micromonosporaceae",
+    "genus": "Dactylosporangium",
+    "species": "Dactylosporangium sp. NPDC006015"
+   },
+   "truth_digest": "3d85a3ec4ced2727",
+   "union": {
+    "reps": [
+     "3039803.308"
+    ],
+    "n": 1,
+    "digest": "447c82a897836849",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 51,
+    "total_weight": 35.797231,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 70,
+     "n_neighbours": 51,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "3039803.308",
+     "w": 0.144809,
+     "w_raw": 1.0,
+     "identity": 0.9795,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2035246.4",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "338584.4",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3085900.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3153758.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "673535.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3155725.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1436122.6",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.1929
+  },
+  "2763033.3": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Clostridia",
+    "order": "Christensenellales",
+    "family": "Christensenellaceae",
+    "genus": "Christensenella",
+    "species": "Christensenella tenuis"
+   },
+   "truth_digest": "c0b668e0f80b4a23",
+   "union": {
+    "reps": [
+     "1851429.46"
+    ],
+    "n": 1,
+    "digest": "2014e9f2f17e0617",
+    "best_identity": 0.976
+   },
+   "neighbours": {
+    "n": 43,
+    "total_weight": 8.529715,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 97,
+     "n_neighbours": 43,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1851429.46",
+     "w": 0.178579,
+     "w_raw": 1.0,
+     "identity": 0.976,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "270498.28",
+     "w": 0.15066,
+     "w_raw": 0.843665,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1816678.39",
+     "w": 0.15066,
+     "w_raw": 0.843665,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1805714.6",
+     "w": 0.15066,
+     "w_raw": 0.843665,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1879010.9648",
+     "w": 0.15066,
+     "w_raw": 0.843665,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2054177.95",
+     "w": 0.127107,
+     "w_raw": 0.71177,
+     "identity": 0.9692,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3083246.38",
+     "w": 0.046295,
+     "w_raw": 0.25924,
+     "identity": 0.9422,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2763656.3",
+     "w": 0.045378,
+     "w_raw": 0.254107,
+     "identity": 0.9486,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.6565
+  },
+  "422442.4": {
+   "template": "grampos",
+   "stratum": "1",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Actinomycetota",
+    "class": "Actinomycetes",
+    "order": "Micrococcales",
+    "family": "Intrasporangiaceae",
+    "genus": "Terrabacter",
+    "species": "Terrabacter aerolatus"
+   },
+   "truth_digest": "e5275d5f220f6357",
+   "union": {
+    "reps": [
+     "584657.9"
+    ],
+    "n": 1,
+    "digest": "eb2c6c94d1023213",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 37,
+    "total_weight": 27.942677,
+    "info": {
+     "n_reps": 1,
+     "n_stage0": 68,
+     "n_neighbours": 37,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "584657.9",
+     "w": 0.144809,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1285192.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "412689.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "491339.5",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3028808.7",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3039803.37",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3115209.4",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3118688.3",
+     "w": 0.12217,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.2471
+  },
+  "135079.3": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Negativicutes",
+    "order": "Selenomonadales",
+    "family": "Selenomonadaceae",
+    "genus": "Centipeda",
+    "species": "Centipeda dianae"
+   },
+   "truth_digest": "1754675af0fb8929",
+   "union": {
+    "reps": [
+     "159272.5610",
+     "159275.23"
+    ],
+    "n": 2,
+    "digest": "a253c50384d30042",
+    "best_identity": 0.9794
+   },
+   "neighbours": {
+    "n": 24,
+    "total_weight": 6.993399,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 80,
+     "n_neighbours": 24,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "159272.5610",
+     "w": 0.234739,
+     "w_raw": 1.0,
+     "identity": 0.9794,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "159275.23",
+     "w": 0.234739,
+     "w_raw": 1.0,
+     "identity": 0.9794,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "713030.3",
+     "w": 0.140257,
+     "w_raw": 0.597501,
+     "identity": 0.9691,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "712538.3",
+     "w": 0.140257,
+     "w_raw": 0.597501,
+     "identity": 0.9691,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2053611.57",
+     "w": 0.071057,
+     "w_raw": 0.302704,
+     "identity": 0.9519,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2563796.93",
+     "w": 0.060248,
+     "w_raw": 0.256661,
+     "identity": 0.9522,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "453120.12",
+     "w": 0.059351,
+     "w_raw": 0.25284,
+     "identity": 0.9519,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "69823.19",
+     "w": 0.059351,
+     "w_raw": 0.25284,
+     "identity": 0.9519,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.6092
+  },
+  "2748865.3": {
+   "template": "gramneg",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bdellovibrionota",
+    "class": "Bdellovibrionia",
+    "order": "Bdellovibrionales",
+    "family": "Pseudobdellovibrionaceae",
+    "genus": "Bdellovibrio",
+    "species": "Bdellovibrio sp. KM01"
+   },
+   "truth_digest": "9c61eb2c1ae7b7c7",
+   "union": {
+    "reps": [
+     "2231053.3",
+     "3394361.3"
+    ],
+    "n": 2,
+    "digest": "2173102c87189726",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 38,
+    "total_weight": 10.658981,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 97,
+     "n_neighbours": 38,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2231053.3",
+     "w": 0.161509,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3394361.3",
+     "w": 0.161509,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3394355.3",
+     "w": 0.13626,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3394356.3",
+     "w": 0.13626,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2972972.3",
+     "w": 0.114957,
+     "w_raw": 0.71177,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1579.808",
+     "w": 0.096502,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2026715.95",
+     "w": 0.096502,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3394354.3",
+     "w": 0.096502,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.5809
+  },
+  "2850322.3": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Clostridia",
+    "order": "Lachnospirales",
+    "family": "Lachnospiraceae",
+    "genus": "Diplocloster",
+    "species": "Diplocloster modestus"
+   },
+   "truth_digest": "e49fcae1743db073",
+   "union": {
+    "reps": [
+     "28141.558",
+     "297314.1193"
+    ],
+    "n": 2,
+    "digest": "5a2dab054330463d",
+    "best_identity": 0.9658
+   },
+   "neighbours": {
+    "n": 29,
+    "total_weight": 23.653726,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 94,
+     "n_neighbours": 29,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "28141.558",
+     "w": 0.141771,
+     "w_raw": 1.0,
+     "identity": 0.9658,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "297314.1193",
+     "w": 0.141771,
+     "w_raw": 1.0,
+     "identity": 0.9658,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1898203.6497",
+     "w": 0.120207,
+     "w_raw": 0.847894,
+     "identity": 0.9625,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "301302.2590",
+     "w": 0.120207,
+     "w_raw": 0.847894,
+     "identity": 0.9625,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "29361.31",
+     "w": 0.119011,
+     "w_raw": 0.839457,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2914165.4",
+     "w": 0.119011,
+     "w_raw": 0.839457,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2997994.3",
+     "w": 0.119011,
+     "w_raw": 0.839457,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "39482.59",
+     "w": 0.119011,
+     "w_raw": 0.839457,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.2982
+  },
+  "2969628.3": {
+   "template": "gramneg",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacteroidota",
+    "class": "Bacteroidia",
+    "order": "Marinilabiliales",
+    "family": "Marinifilaceae",
+    "genus": "Marinifilum",
+    "species": "Marinifilum sp. D737"
+   },
+   "truth_digest": "381cce80bad5f57c",
+   "union": {
+    "reps": [
+     "2937523.3",
+     "570161.6"
+    ],
+    "n": 2,
+    "digest": "c931278c98376781",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 32,
+    "total_weight": 5.717967,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 99,
+     "n_neighbours": 32,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2937523.3",
+     "w": 0.245314,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "570161.6",
+     "w": 0.245314,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1117708.6",
+     "w": 0.173736,
+     "w_raw": 0.70822,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1127472.4",
+     "w": 0.104328,
+     "w_raw": 0.425283,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2912572.3",
+     "w": 0.087579,
+     "w_raw": 0.357007,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1717717.3",
+     "w": 0.062336,
+     "w_raw": 0.254107,
+     "identity": 0.9555,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2686357.10",
+     "w": 0.044148,
+     "w_raw": 0.179964,
+     "identity": 0.9486,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1940525.8",
+     "w": 0.037246,
+     "w_raw": 0.151829,
+     "identity": 0.9452,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.7129
+  },
+  "2996787.3": {
+   "template": "gramneg",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Myxococcota",
+    "class": "unclassified_phylum:Myxococcota",
+    "order": "Nannocystales",
+    "family": "Nannocystaceae",
+    "genus": "Nannocystis",
+    "species": "Nannocystis sp. SCPEA4"
+   },
+   "truth_digest": "0a442b3b307a500c",
+   "union": {
+    "reps": [
+     "2545255.9",
+     "70125.407"
+    ],
+    "n": 2,
+    "digest": "e27ca0dc7a0ae133",
+    "best_identity": 0.9623
+   },
+   "neighbours": {
+    "n": 34,
+    "total_weight": 5.71308,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 82,
+     "n_neighbours": 34,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2545255.9",
+     "w": 0.248684,
+     "w_raw": 1.0,
+     "identity": 0.9623,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "70125.407",
+     "w": 0.248684,
+     "w_raw": 1.0,
+     "identity": 0.9623,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1962667.5",
+     "w": 0.125359,
+     "w_raw": 0.50409,
+     "identity": 0.9486,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2728912.49",
+     "w": 0.106824,
+     "w_raw": 0.429557,
+     "identity": 0.9454,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1902410.22",
+     "w": 0.105761,
+     "w_raw": 0.425283,
+     "identity": 0.9452,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2666105.5",
+     "w": 0.064792,
+     "w_raw": 0.26054,
+     "identity": 0.9354,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2053538.17",
+     "w": 0.053313,
+     "w_raw": 0.214381,
+     "identity": 0.9315,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2026763.331",
+     "w": 0.046581,
+     "w_raw": 0.187308,
+     "identity": 0.9288,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.7039
+  },
+  "2041044.12": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Clostridia",
+    "order": "Eubacteriales",
+    "family": "Eubacteriaceae",
+    "genus": "Eubacterium",
+    "species": "Eubacterium maltosivorans"
+   },
+   "truth_digest": "8f4e3f3a39435592",
+   "union": {
+    "reps": [
+     "59823.1744",
+     "278064.8"
+    ],
+    "n": 2,
+    "digest": "6c766863a1a375e9",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 15,
+    "total_weight": 12.281077,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 35,
+     "n_neighbours": 15,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "59823.1744",
+     "w": 0.139038,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "278064.8",
+     "w": 0.139038,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1597.1679",
+     "w": 0.138344,
+     "w_raw": 0.995012,
+     "identity": 0.9862,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2049049.56",
+     "w": 0.116716,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1294148.4",
+     "w": 0.116716,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "487173.179",
+     "w": 0.116716,
+     "w_raw": 0.839457,
+     "identity": 0.9794,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "310297.1053",
+     "w": 0.116716,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1955814.626",
+     "w": 0.116716,
+     "w_raw": 0.839457,
+     "identity": 0.9794,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.5856
+  },
+  "3015208.5": {
+   "template": "gramneg",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Planctomycetota",
+    "class": "Candidatus Brocadiia",
+    "order": "Candidatus Brocadiales",
+    "family": "Candidatus Scalinduaceae",
+    "genus": "unclassified_family:Candidatus Scalinduaceae",
+    "species": "Candidatus Scalinduaceae bacterium"
+   },
+   "truth_digest": "d06a8a5fbc7093fa",
+   "union": {
+    "reps": [
+     "2026760.852",
+     "77133.5900"
+    ],
+    "n": 2,
+    "digest": "119dca0419ae5bd1",
+    "best_identity": 0.9754
+   },
+   "neighbours": {
+    "n": 36,
+    "total_weight": 9.313348,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 82,
+     "n_neighbours": 36,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2026760.852",
+     "w": 0.150008,
+     "w_raw": 1.0,
+     "identity": 0.9727,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "77133.5900",
+     "w": 0.150008,
+     "w_raw": 1.0,
+     "identity": 0.9727,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2268189.42",
+     "w": 0.126557,
+     "w_raw": 0.843665,
+     "identity": 0.9693,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1127984.3",
+     "w": 0.126557,
+     "w_raw": 0.843665,
+     "identity": 0.9693,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1872076.5",
+     "w": 0.126557,
+     "w_raw": 0.843665,
+     "identity": 0.9693,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2026780.992",
+     "w": 0.106771,
+     "w_raw": 0.71177,
+     "identity": 0.9659,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1284222.4",
+     "w": 0.106771,
+     "w_raw": 0.71177,
+     "identity": 0.9659,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2073117.726",
+     "w": 0.106771,
+     "w_raw": 0.71177,
+     "identity": 0.9659,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.7158
+  },
+  "1280637.5": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Actinomycetota",
+    "class": "Actinomycetes",
+    "order": "Pseudonocardiales",
+    "family": "Pseudonocardiaceae",
+    "genus": "Saccharothrix",
+    "species": "Saccharothrix carnea"
+   },
+   "truth_digest": "944c284bd1f00f54",
+   "union": {
+    "reps": [
+     "1365924.4",
+     "3154835.3"
+    ],
+    "n": 2,
+    "digest": "f0dede612a7df582",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 31,
+    "total_weight": 21.938439,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 47,
+     "n_neighbours": 31,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1365924.4",
+     "w": 0.146656,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3154835.3",
+     "w": 0.146656,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3075927.4",
+     "w": 0.124349,
+     "w_raw": 0.847894,
+     "identity": 0.983,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1654476.6",
+     "w": 0.124349,
+     "w_raw": 0.847894,
+     "identity": 0.983,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2780383.3",
+     "w": 0.124349,
+     "w_raw": 0.847894,
+     "identity": 0.983,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3346716.3",
+     "w": 0.124349,
+     "w_raw": 0.847894,
+     "identity": 0.983,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "84725.8",
+     "w": 0.104909,
+     "w_raw": 0.715338,
+     "identity": 0.9796,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3076764.3",
+     "w": 0.104385,
+     "w_raw": 0.71177,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.3108
+  },
+  "2935859.4": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Erysipelotrichia",
+    "order": "Erysipelotrichales",
+    "family": "Erysipelotrichaceae",
+    "genus": "Erysipelothrix",
+    "species": "Erysipelothrix sp. Poltava"
+   },
+   "truth_digest": "0d2aebbd8c8e5d3f",
+   "union": {
+    "reps": [
+     "2714928.3",
+     "2929157.9"
+    ],
+    "n": 2,
+    "digest": "eeddb5b8fd19441f",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 38,
+    "total_weight": 7.542285,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 60,
+     "n_neighbours": 38,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2714928.3",
+     "w": 0.161057,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2929157.9",
+     "w": 0.161057,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2714929.3",
+     "w": 0.1352,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2683717.3",
+     "w": 0.1352,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2682805.3",
+     "w": 0.1352,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2714930.3",
+     "w": 0.095752,
+     "w_raw": 0.594521,
+     "identity": 0.9759,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2485784.3",
+     "w": 0.095752,
+     "w_raw": 0.594521,
+     "identity": 0.9759,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2891568.3",
+     "w": 0.080782,
+     "w_raw": 0.501576,
+     "identity": 0.9521,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.8232
+  },
+  "105841.130": {
+   "template": "grampos",
+   "stratum": "2",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Clostridia",
+    "order": "Lachnospirales",
+    "family": "Lachnospiraceae",
+    "genus": "Anaerostipes",
+    "species": "Anaerostipes caccae"
+   },
+   "truth_digest": "7f31a5d5c7378720",
+   "union": {
+    "reps": [
+     "1229621.4",
+     "3036926.4"
+    ],
+    "n": 2,
+    "digest": "ed2b91f9904d823c",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 18,
+    "total_weight": 7.215289,
+    "info": {
+     "n_reps": 2,
+     "n_stage0": 70,
+     "n_neighbours": 18,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1229621.4",
+     "w": 0.218338,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3036926.4",
+     "w": 0.218338,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "28052.1566",
+     "w": 0.184204,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2841520.3",
+     "w": 0.078339,
+     "w_raw": 0.358796,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "649756.3360",
+     "w": 0.078339,
+     "w_raw": 0.358796,
+     "identity": 0.9589,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1261637.4",
+     "w": 0.078339,
+     "w_raw": 0.358796,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2738446.3",
+     "w": 0.078339,
+     "w_raw": 0.358796,
+     "identity": 0.9658,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2049045.57",
+     "w": 0.065762,
+     "w_raw": 0.301194,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.6348
+  },
+  "79881.13": {
+   "template": "grampos",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Bacilli",
+    "order": "Caryophanales",
+    "family": "Bacillaceae",
+    "genus": "Alkalicoccobacillus",
+    "species": "Alkalicoccobacillus gibsonii"
+   },
+   "truth_digest": "7d25ab45d6105e1b",
+   "union": {
+    "reps": [
+     "2607724.3",
+     "2607725.3",
+     "2607726.3",
+     "2681970.3"
+    ],
+    "n": 4,
+    "digest": "9dfc853028328843",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 12,
+    "total_weight": 10.749319,
+    "info": {
+     "n_reps": 4,
+     "n_stage0": 72,
+     "n_neighbours": 12,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2607724.3",
+     "w": 0.135599,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2607725.3",
+     "w": 0.135599,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2607726.3",
+     "w": 0.135599,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2681970.3",
+     "w": 0.135599,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1398.51",
+     "w": 0.114401,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2954674.3",
+     "w": 0.114401,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2954542.3",
+     "w": 0.114401,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2824910.3",
+     "w": 0.114401,
+     "w_raw": 0.843665,
+     "identity": 0.9795,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.6861
+  },
+  "1606.88": {
+   "template": "grampos",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Bacilli",
+    "order": "Lactobacillales",
+    "family": "Lactobacillaceae",
+    "genus": "Ligilactobacillus",
+    "species": "Ligilactobacillus aviarius"
+   },
+   "truth_digest": "7fba4021bca7b42c",
+   "union": {
+    "reps": [
+     "1423716.3",
+     "1423731.3",
+     "1423806.3",
+     "2030927.3090",
+     "2163553.3",
+     "28141.526",
+     "3022128.4",
+     "303240.4"
+    ],
+    "n": 8,
+    "digest": "300a55a58cf6bd4f",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 14,
+    "total_weight": 13.061989,
+    "info": {
+     "n_reps": 8,
+     "n_stage0": 71,
+     "n_neighbours": 14,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1423716.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1423731.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1423806.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2030927.3090",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2163553.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "28141.526",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3022128.4",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "303240.4",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.6125
+  },
+  "3136281.3": {
+   "template": "gramneg",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bdellovibrionota",
+    "class": "Bdellovibrionia",
+    "order": "Bdellovibrionales",
+    "family": "Pseudobdellovibrionaceae",
+    "genus": "Bdellovibrio",
+    "species": "Bdellovibrio sp. BCCA"
+   },
+   "truth_digest": "41678ad57fc4ed96",
+   "union": {
+    "reps": [
+     "3044166.7",
+     "3394359.3",
+     "959.114"
+    ],
+    "n": 3,
+    "digest": "9393e8fe8b9c72a3",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 37,
+    "total_weight": 10.179661,
+    "info": {
+     "n_reps": 3,
+     "n_stage0": 93,
+     "n_neighbours": 37,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "3044166.7",
+     "w": 0.185092,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3394359.3",
+     "w": 0.185092,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "959.114",
+     "w": 0.185092,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1587.1017",
+     "w": 0.110593,
+     "w_raw": 0.597501,
+     "identity": 0.9726,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3394358.3",
+     "w": 0.094241,
+     "w_raw": 0.509156,
+     "identity": 0.9694,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "2599941.90",
+     "w": 0.093303,
+     "w_raw": 0.50409,
+     "identity": 0.9692,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2026715.119",
+     "w": 0.079508,
+     "w_raw": 0.429557,
+     "identity": 0.966,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "1869227.7410",
+     "w": 0.067078,
+     "w_raw": 0.362402,
+     "identity": 0.9626,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.5307
+  },
+  "157225.5": {
+   "template": "grampos",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Bacilli",
+    "order": "Caryophanales",
+    "family": "Staphylococcaceae",
+    "genus": "Salinicoccus",
+    "species": "Salinicoccus hispanicus"
+   },
+   "truth_digest": "0578132c84985cc8",
+   "union": {
+    "reps": [
+     "2875770.4",
+     "3136731.3",
+     "3385497.3",
+     "45670.11"
+    ],
+    "n": 4,
+    "digest": "3a7cc97f35d737db",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 5,
+    "total_weight": 5.0,
+    "info": {
+     "n_reps": 4,
+     "n_stage0": 6,
+     "n_neighbours": 5,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2875770.4",
+     "w": 0.2,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3136731.3",
+     "w": 0.2,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3385497.3",
+     "w": 0.2,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "45670.11",
+     "w": 0.2,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2875770.5",
+     "w": 0.2,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 1.0
+  },
+  "3391614.4": {
+   "template": "gramneg",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Rhodothermota",
+    "class": "Rhodothermia",
+    "order": "Rhodothermales",
+    "family": "Rubricoccaceae",
+    "genus": "Rubrivirga",
+    "species": "Rubrivirga halophila"
+   },
+   "truth_digest": "f541a2b6de002c9b",
+   "union": {
+    "reps": [
+     "1196024.5",
+     "1961794.3",
+     "2026787.3",
+     "2838334.25",
+     "152509.1788"
+    ],
+    "n": 5,
+    "digest": "d17577fbe0d693d2",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 28,
+    "total_weight": 8.803691,
+    "info": {
+     "n_reps": 5,
+     "n_stage0": 94,
+     "n_neighbours": 28,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "1196024.5",
+     "w": 0.142072,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1961794.3",
+     "w": 0.142072,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2026787.3",
+     "w": 0.142072,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2838334.25",
+     "w": 0.142072,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "152509.1788",
+     "w": 0.142072,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1885344.6",
+     "w": 0.119861,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "3036254.16",
+     "w": 0.084888,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "3076080.3",
+     "w": 0.084888,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.7995
+  },
+  "604330.71": {
+   "template": "grampos",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Actinomycetota",
+    "class": "Coriobacteriia",
+    "order": "Coriobacteriales",
+    "family": "Atopobiaceae",
+    "genus": "Parafannyhessea",
+    "species": "Parafannyhessea umbonata"
+   },
+   "truth_digest": "28efd89a17add38c",
+   "union": {
+    "reps": [
+     "2042683.15",
+     "2485926.53",
+     "190764.124"
+    ],
+    "n": 3,
+    "digest": "899f2baaa22ea0cf",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 49,
+    "total_weight": 14.4044,
+    "info": {
+     "n_reps": 3,
+     "n_stage0": 92,
+     "n_neighbours": 49,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2042683.15",
+     "w": 0.166851,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2485926.53",
+     "w": 0.166851,
+     "w_raw": 1.0,
+     "identity": 0.9622,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "190764.124",
+     "w": 0.166851,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1978231.1758",
+     "w": 0.118168,
+     "w_raw": 0.70822,
+     "identity": 0.9794,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1945884.3",
+     "w": 0.099197,
+     "w_raw": 0.594521,
+     "identity": 0.9759,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "2930083.4",
+     "w": 0.099197,
+     "w_raw": 0.594521,
+     "identity": 0.9759,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "1879010.11589",
+     "w": 0.099197,
+     "w_raw": 0.594521,
+     "identity": 0.9759,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "133926.45",
+     "w": 0.083689,
+     "w_raw": 0.501576,
+     "identity": 0.9725,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.4161
+  },
+  "1872398.11": {
+   "template": "grampos",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacillota",
+    "class": "Bacilli",
+    "order": "Lactobacillales",
+    "family": "Aerococcaceae",
+    "genus": "Aerococcus",
+    "species": "Aerococcus sp."
+   },
+   "truth_digest": "a4be34e9491b6517",
+   "union": {
+    "reps": [
+     "128944.3",
+     "1307.1851",
+     "1377.14",
+     "1981982.3",
+     "2487350.3",
+     "3142726.3",
+     "51665.39",
+     "670.9481"
+    ],
+    "n": 8,
+    "digest": "281e519ab9ddaffa",
+    "best_identity": 0.9829
+   },
+   "neighbours": {
+    "n": 18,
+    "total_weight": 13.596504,
+    "info": {
+     "n_reps": 8,
+     "n_stage0": 92,
+     "n_neighbours": 18,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "128944.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1307.1851",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1377.14",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9795,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "1981982.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2487350.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "3142726.3",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "51665.39",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9795,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "670.9481",
+     "w": 0.125,
+     "w_raw": 1.0,
+     "identity": 0.9829,
+     "is_rep": true,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.5884
+  },
+  "1705727.3": {
+   "template": "gramneg",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Campylobacterota",
+    "class": "Epsilonproteobacteria",
+    "order": "Campylobacterales",
+    "family": "Campylobacteraceae",
+    "genus": "Campylobacter",
+    "species": "Campylobacter sp. RM16190"
+   },
+   "truth_digest": "4fdf067ea7141fce",
+   "union": {
+    "reps": [
+     "199.2313",
+     "2026720.1104",
+     "203.119",
+     "204.182",
+     "2762557.3",
+     "732.426",
+     "77133.12437"
+    ],
+    "n": 7,
+    "digest": "812ce8590055641c",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 36,
+    "total_weight": 22.337246,
+    "info": {
+     "n_reps": 7,
+     "n_stage0": 93,
+     "n_neighbours": 36,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "199.2313",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2026720.1104",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "203.119",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "204.182",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2762557.3",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "732.426",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "77133.12437",
+     "w": 0.125156,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "218934.149",
+     "w": 0.12391,
+     "w_raw": 0.99005,
+     "identity": 0.9861,
+     "is_rep": false,
+     "cached": true
+    }
+   ],
+   "covered_weight": 0.3577
+  },
+  "1399876.114": {
+   "template": "gramneg",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Deferribacterota",
+    "class": "Deferribacteres",
+    "order": "Deferribacterales",
+    "family": "Mucispirillaceae",
+    "genus": "Mucispirillum",
+    "species": "uncultured Mucispirillum sp."
+   },
+   "truth_digest": "34be160e4172d7ed",
+   "union": {
+    "reps": [
+     "248039.368",
+     "159272.3637",
+     "538949.1530"
+    ],
+    "n": 3,
+    "digest": "1eaf62e3d69560db",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 19,
+    "total_weight": 6.897408,
+    "info": {
+     "n_reps": 3,
+     "n_stage0": 24,
+     "n_neighbours": 19,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "248039.368",
+     "w": 0.156134,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "159272.3637",
+     "w": 0.156134,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "538949.1530",
+     "w": 0.156134,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "28141.535",
+     "w": 0.131725,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "512294.285",
+     "w": 0.131725,
+     "w_raw": 0.843665,
+     "identity": 0.9829,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "328812.387",
+     "w": 0.127832,
+     "w_raw": 0.818731,
+     "identity": 0.9823,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "413497.6",
+     "w": 0.09329,
+     "w_raw": 0.597501,
+     "identity": 0.976,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "297314.17305",
+     "w": 0.047027,
+     "w_raw": 0.301194,
+     "identity": 0.9623,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.9286
+  },
+  "2872177.12": {
+   "template": "gramneg",
+   "stratum": ">=3",
+   "lineage": {
+    "domain": "Bacteria",
+    "phylum": "Bacteroidota",
+    "class": "Bacteroidia",
+    "order": "Bacteroidales",
+    "family": "Odoribacteraceae",
+    "genus": "unclassified_family:Odoribacteraceae",
+    "species": "Odoribacteraceae bacterium"
+   },
+   "truth_digest": "2f35fa239c0be24c",
+   "union": {
+    "reps": [
+     "2042309.3",
+     "2093856.4",
+     "2952915.175",
+     "544645.8"
+    ],
+    "n": 4,
+    "digest": "9ff2bd61525ba401",
+    "best_identity": 0.9863
+   },
+   "neighbours": {
+    "n": 26,
+    "total_weight": 13.714424,
+    "info": {
+     "n_reps": 4,
+     "n_stage0": 50,
+     "n_neighbours": 26,
+     "fallback_reps": false
+    }
+   },
+   "members": [
+    {
+     "genome_id": "2042309.3",
+     "w": 0.13591,
+     "w_raw": 1.0,
+     "identity": 0.9759,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2093856.4",
+     "w": 0.13591,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "2952915.175",
+     "w": 0.13591,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "544645.8",
+     "w": 0.13591,
+     "w_raw": 1.0,
+     "identity": 0.9863,
+     "is_rep": true,
+     "cached": true
+    },
+    {
+     "genome_id": "28141.593",
+     "w": 0.11409,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "29523.639",
+     "w": 0.11409,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    },
+    {
+     "genome_id": "131112.86",
+     "w": 0.11409,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": true
+    },
+    {
+     "genome_id": "59823.3816",
+     "w": 0.11409,
+     "w_raw": 0.839457,
+     "identity": 0.9828,
+     "is_rep": false,
+     "cached": false
+    }
+   ],
+   "covered_weight": 0.5365
+  }
+ }
+}

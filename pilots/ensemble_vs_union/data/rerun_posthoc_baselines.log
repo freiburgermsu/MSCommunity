@@ -1,0 +1,57 @@
+
+== stage 1 / all (n = 30)
+  Brier: ensemble 0.0191 | union 0/1 0.0529 | union recalibrated 0.0265 | constant 0.0340; recal - ens +0.0074 [0.0014820012305152715, 0.01295620343030426]
+  Hamming: union 0.0529 | consensus 0.0251 | never grows 0.0353
+  MCC per unit cons - union -0.004938703893733659 [-0.12348616931387761, 0.10395747148068407] (n 29)
+  pooled union: MCC 0.471 sens 0.673 spec 0.957 bal.acc 0.815
+  pooled cons: MCC 0.601 sens 0.558 spec 0.990 bal.acc 0.774
+  union FP split {'fp_union_p0': 77, 'fp_union_pmid': 317, 'fp_union_p1': 7, 'union_grows_p0': 83, 'union_grows': 631}; J(union, any-member) 0.506
+  flag union errors 0.846 [0.8027606562469857, 0.8796596043380533]; flag consensus errors 0.861 [0.7977356450735328, 0.9224144583373393]
+
+== stage 1 / n1 (n = 10)
+  Brier: ensemble 0.0177 | union 0/1 0.0272 | union recalibrated 0.0216 | constant 0.0303; recal - ens +0.0038 [-0.010267404500341479, 0.017076090208860688]
+  Hamming: union 0.0272 | consensus 0.0254 | never grows 0.0313
+  MCC per unit cons - union -0.07173047426296224 [-0.3613162326781096, 0.18385423002884835] (n 9)
+  pooled union: MCC 0.576 sens 0.624 spec 0.984 bal.acc 0.804
+  pooled cons: MCC 0.605 sens 0.653 spec 0.985 bal.acc 0.819
+  union FP split {'fp_union_p0': 0, 'fp_union_pmid': 47, 'fp_union_p1': 3, 'union_grows_p0': 0, 'union_grows': 113}; J(union, any-member) 0.416
+  flag union errors 0.892 [0.7809552886898704, 0.9592295540162838]; flag consensus errors 0.892 [0.7648842253176931, 0.9633860759493671]
+
+== stage 1 / n2plus (n = 20)
+  Brier: ensemble 0.0198 | union 0/1 0.0658 | union recalibrated 0.0290 | constant 0.0359; recal - ens +0.0092 [0.004939595001179967, 0.013980910672719867]
+  Hamming: union 0.0658 | consensus 0.0249 | never grows 0.0373
+  MCC per unit cons - union 0.025117592772419203 [-0.06437647940040116, 0.11806511730329201] (n 20)
+  pooled union: MCC 0.444 sens 0.693 spec 0.944 bal.acc 0.818
+  pooled cons: MCC 0.605 sens 0.519 spec 0.993 bal.acc 0.756
+  union FP split {'fp_union_p0': 77, 'fp_union_pmid': 270, 'fp_union_p1': 4, 'union_grows_p0': 83, 'union_grows': 518}; J(union, any-member) 0.551
+  flag union errors 0.838 [0.7894563953978068, 0.8784561634951035]; flag consensus errors 0.846 [0.7768393897240661, 0.9253362964128382]
+
+== stage 2 / all (n = 40)
+  Brier: ensemble 0.0293 | union 0/1 0.0868 | union recalibrated 0.0363 | constant 0.0469; recal - ens +0.0070 [0.0017217070284388483, 0.012478030490718755]
+  Hamming: union 0.0868 | consensus 0.0403 | never grows 0.0493
+  MCC per unit cons - union 0.006884021041770806 [-0.06957100703435108, 0.08498712456470438] (n 39)
+  pooled union: MCC 0.475 sens 0.777 spec 0.920 bal.acc 0.849
+  pooled cons: MCC 0.532 sens 0.499 spec 0.984 bal.acc 0.741
+  union FP split {'fp_union_p0': 133, 'fp_union_pmid': 844, 'fp_union_p1': 2, 'union_grows_p0': 153, 'union_grows': 1474}; J(union, any-member) 0.526
+  flag union errors 0.882 [0.8596835814248055, 0.9035183332234877]; flag consensus errors 0.910 [0.8840228454551946, 0.9328880972488287]
+
+== stage 2 / any_n2plus (n = 36)
+  Brier: ensemble 0.0287 | union 0/1 0.0926 | union recalibrated 0.0359 | constant 0.0458; recal - ens +0.0072 [0.002292088140931952, 0.01242118166828797]
+  Hamming: union 0.0926 | consensus 0.0385 | never grows 0.0481
+  MCC per unit cons - union 0.013902165961376702 [-0.06825560818463186, 0.0950230783960823] (n 35)
+  pooled union: MCC 0.465 sens 0.796 spec 0.913 bal.acc 0.855
+  pooled cons: MCC 0.521 sens 0.456 spec 0.987 bal.acc 0.722
+  union FP split {'fp_union_p0': 133, 'fp_union_pmid': 829, 'fp_union_p1': 1, 'union_grows_p0': 153, 'union_grows': 1408}; J(union, any-member) 0.539
+  flag union errors 0.882 [0.8585866020570139, 0.9030246303314354]; flag consensus errors 0.907 [0.8797203740525475, 0.9325928285528302]
+
+== stage 2 / both_n1 (n = 4)
+  Brier: ensemble 0.0346 | union 0/1 0.0341 | union recalibrated 0.0397 | constant 0.0568; recal - ens +0.0051 [-0.02085703548698116, 0.029835449003329996]
+  Hamming: union 0.0341 | consensus 0.0565 | never grows 0.0604
+  MCC per unit cons - union -0.05452474700478077 [-0.21057832376267177, 0.08495574606617219] (n 4)
+  pooled union: MCC 0.679 sens 0.641 spec 0.987 bal.acc 0.814
+  pooled cons: MCC 0.621 sens 0.808 spec 0.952 bal.acc 0.880
+  union FP split {'fp_union_p0': 0, 'fp_union_pmid': 15, 'fp_union_p1': 1, 'union_grows_p0': 0, 'union_grows': 66}; J(union, any-member) 0.407
+  flag union errors 0.880 [0.8135253372220197, 0.9318238213399503]; flag consensus errors 0.936 [0.8778709442216551, 0.9697059287291075]
+
+  stage 2 co-growth inside the OR of member solo sets (mean share): {'truth': 0.9813019908763443, 'union': 0.9839492155276558, 'ens_weighted': 0.9747423151667949}
+  stage 2 Hamming union - cons, leave-one-organism-out range [0.0357, 0.0535]

@@ -1,0 +1,393 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.evu { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); max-width: 72rem; }
+.evu > * { min-width: 0; }
+.evu-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0; }
+.evu-lede { font-size: var(--cds-font-size-heading); line-height: 1.4; margin: var(--cds-gap-sm) 0 0; max-width: 62ch; }
+.evu-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; margin: var(--cds-gap-xs) 0 0; max-width: 78ch; }
+.evu-section h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.evu-section > p { line-height: 1.55; margin: 0 0 var(--cds-gap-sm); max-width: 78ch; }
+.evu-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evu-fig { margin: var(--cds-gap-md) 0; padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+.evu-fig figcaption { font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.evu-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.evu-legend > span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+.evu-sw { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--sw, var(--cds-chart-muted)); }
+.evu-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sw, var(--cds-chart-muted)); }
+.evu-ring { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--sw, var(--cds-chart-muted)); }
+.evu-band { display: inline-block; width: 0.75rem; height: 0.75rem; background: var(--cds-chart-muted); opacity: 0.45; }
+.evu-chart { position: relative; width: 100%; min-height: 8rem; }
+.evu-chart svg { display: block; width: 100%; overflow: visible; }
+.evu-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.evu-chart text.evu-label { fill: var(--color-fg); }
+.evu-chart .tick line { stroke: var(--cds-chart-grid); }
+.evu-chart .domain { stroke: var(--cds-chart-axis); }
+.evu-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--color-border-line); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 2; line-height: 1.45; }
+.evu-tip .evu-tip-head { font-weight: var(--cds-font-weight-medium); }
+.evu-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); margin: 0; }
+.evu-tablewrap { overflow-x: auto; margin: var(--cds-gap-sm) 0; }
+.evu table { border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-width: 100%; }
+.evu th, .evu td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.evu th.evu-left, .evu td.evu-left { text-align: left; }
+.evu th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); vertical-align: bottom; }
+.evu details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-sm); margin-top: var(--cds-gap-sm); }
+.evu details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.evu-list { margin: var(--cds-gap-sm) 0; padding-left: 1.2rem; line-height: 1.55; max-width: 78ch; }
+.evu-list li { margin: 0 0 var(--cds-gap-xs); }
+.evu h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.evu-tags { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin: 0 0 var(--cds-gap-xs); }
+.evu-tag { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); line-height: 1.35; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.evu-tag-cmp { background: var(--color-fg); color: var(--color-panel); border: 1px solid var(--color-fg); }
+.evu-tag-abs { color: var(--color-fg); border: 1px solid var(--color-fg-muted); }
+.evu-key { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.evu-key h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.evu-key p { line-height: 1.5; margin: 0 0 var(--cds-gap-sm); max-width: 78ch; }
+.evu-key dl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--cds-gap-md); row-gap: var(--cds-gap-xs); margin: 0 0 var(--cds-gap-md); line-height: 1.5; max-width: 78ch; }
+.evu-key dt { font-weight: var(--cds-font-weight-medium); }
+.evu-key dd { margin: 0; }
+.evu-key .evu-tag { margin-right: var(--cds-gap-xs); }
+.evu-sid { display: inline-block; min-width: 2.1em; padding: 0 6px; margin-right: 6px; border-radius: 4px; background: var(--color-fg); color: var(--color-panel); font-size: 0.8em; text-align: center; vertical-align: 0.1em; }
+.evu-eyebrow { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 var(--cds-gap-xs); }
+.evu-exec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
+.evu-exec .evu-title { margin: 0; }
+.evu-scope { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; margin: 0; max-width: 90ch; }
+.evu-bottom { margin: 0; padding: var(--cds-pad-md) var(--cds-pad-lg); line-height: 1.5; background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-fg); border-radius: var(--cds-radius); }
+.evu-exec .evu-tablewrap { margin: 0; }
+.evu-xt th, .evu-xt td { vertical-align: top; }
+.evu-xt th.evu-stagehead { text-align: center; color: var(--color-fg); border-bottom: 1px solid var(--color-fg-muted); }
+.evu-xt td.evu-m { text-align: left; white-space: normal; min-width: 15rem; }
+.evu-xt td.evu-m small { display: block; color: var(--color-fg-muted); font-size: 0.9em; line-height: 1.3; }
+.evu-xt .evu-dcol { background: var(--color-panel); }
+.evu-xt td.evu-na { color: var(--color-fg-muted); text-align: center; }
+.evu-xt td.evu-span { text-align: center; white-space: normal; }
+.evu-xt tr.evu-grp td { text-align: left; white-space: normal; color: var(--color-fg-muted); padding-top: var(--cds-pad-sm); border-bottom: 1px solid var(--color-fg-muted); }
+.evu-xt td.evu-see { text-align: left; }
+.evu-xt td.evu-see a { display: block; white-space: nowrap; }
+.evu-kind { display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid var(--color-border-line); border-radius: 999px; font-size: 0.85em; color: var(--color-fg-muted); white-space: nowrap; }
+.evu-dlt { display: block; font-weight: var(--cds-font-weight-medium); }
+.evu-dci { display: block; color: var(--color-fg-muted); font-size: 0.9em; }
+.evu-take h2 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.evu-take ol { margin: 0; padding-left: 1.3rem; line-height: 1.45; }
+.evu-take li { margin: 0 0 var(--cds-gap-xs); }
+.evu-caveat { margin: 0; font-size: var(--cds-font-size-caption); line-height: 1.45; color: var(--color-fg-muted); }
+.evu-caveat strong { color: var(--color-fg); }
+.evu a { color: inherit; text-decoration-color: var(--color-fg-muted); }
+.evu-ref { white-space: nowrap; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.evu-pg:empty { display: none; }
+</style>
+
+<article class="evu">
+  <section class="evu-exec" id="summary" aria-label="Executive summary">
+    <p class="evu-eyebrow">Executive summary · pilot run 2026-12-17 · supporting information S1–S8 follows</p>
+    <h1 class="evu-title">Ensemble of relatives vs prFBA’s union model: a community-modeling pilot</h1>
+    <p class="evu-scope">30 bacteria and 40 MSCommunity pair communities from the prFBA GEM flux harness, scored on growth in 323 Biolog media against a model of each organism’s own genome (truth). The design was frozen before any ensemble model was built.</p>
+    <p class="evu-bottom"><strong>Bottom line.</strong> On the declared primary metric the ensemble was no better than prFBA’s union model, in organisms or in pairs, and the test was underpowered. Its value is a reliability map: the media where the relatives disagree hold most of the union model’s wrong calls, and they flag the consensus’s own wrong calls too. As a probability its vote beats the union’s 0/1 calls; as hard calls it trades sensitivity for specificity.</p>
+
+    <div class="evu-tablewrap" id="tbl-summary">
+      <table class="evu-xt">
+        <thead>
+          <tr><th class="evu-left" rowspan="2">Measure</th><th class="evu-stagehead" colspan="3">Organisms (n = 30)</th><th class="evu-stagehead" colspan="3">Pairs (n = 40)</th><th class="evu-left" rowspan="2">See</th></tr>
+          <tr><th>Union</th><th>Ensemble</th><th class="evu-dcol">Δ [95% CI]</th><th>Union</th><th>Ensemble</th><th class="evu-dcol">Δ [95% CI]</th></tr>
+        </thead>
+        <tbody>
+          <tr class="evu-grp"><td colspan="8">Side by side: <strong>Union</strong> and <strong>Ensemble</strong> are absolute readings against truth; the shaded <strong>Δ</strong> is their paired comparison, positive favours the ensemble</td></tr>
+          <tr>
+            <td class="evu-m">Jaccard of growth set with truth, mean <span class="evu-kind">declared · primary</span><small>ensemble = consensus (P ≥ 0.5); Δ = ensemble − union</small></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=jaccard_s1_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=jaccard_s1_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=jaccard_s1_all">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=jaccard_s2_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=jaccard_s2_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=jaccard_s2_all">—</span></td>
+            <td class="evu-see"><a href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a><a href="#units">S7<span class="evu-pg" data-pg="units"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Brier score, vote P vs union’s 0/1 calls <span class="evu-kind">declared</span><small>lower is better; Δ = union − ensemble</small></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=brier01_s1_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=brier01_s1_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=brier01_s1_all">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=brier01_s2_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=brier01_s2_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=brier01_s2_all">—</span></td>
+            <td class="evu-see"><a href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a><a href="#probability">S3<span class="evu-pg" data-pg="probability"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Brier score, vote P vs recalibrated union <span class="evu-kind">post hoc</span><small>union refitted on the scored cells, which favours it</small></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=brierrecal_s1_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=brierrecal_s1_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=brierrecal_s1_all">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=brierrecal_s2_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=brierrecal_s2_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=brierrecal_s2_all">—</span></td>
+            <td class="evu-see"><a href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a><a href="#probability">S3<span class="evu-pg" data-pg="probability"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Truth growth ranked, AUROC <span class="evu-kind">declared</span><small>union’s 0/1 calls vs vote P; no paired interval</small></td>
+            <td><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_union_s1_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_ens_s1_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_union_s2_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_ens_s2_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td class="evu-see"><a href="#probability">S3<span class="evu-pg" data-pg="probability"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Error rate per medium <span class="evu-kind">post hoc</span><small>ensemble = consensus; “never grows” errs at <span data-draw="num" data-source="hard_calls" data-field="error_rate" data-where="id=s1_all_never" data-fmt=".3f">—</span> and <span data-draw="num" data-source="hard_calls" data-field="error_rate" data-where="id=s2_all_never" data-fmt=".3f">—</span>; Δ = union − ensemble</small></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=error_s1_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=error_s1_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=error_s1_all">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=error_s2_all" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=error_s2_all" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=error_s2_all">—</span></td>
+            <td class="evu-see"><a href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a><a href="#hard-calls">S4<span class="evu-pg" data-pg="hard-calls"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Sensitivity / specificity, pooled <span class="evu-kind">post hoc</span><small>ensemble = consensus</small></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="sensitivity" data-where="id=s1_all_union" data-fmt=".2f">—</span> / <span data-draw="num" data-source="hard_calls" data-field="specificity" data-where="id=s1_all_union" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="sensitivity" data-where="id=s1_all_consensus" data-fmt=".2f">—</span> / <span data-draw="num" data-source="hard_calls" data-field="specificity" data-where="id=s1_all_consensus" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="sensitivity" data-where="id=s2_all_union" data-fmt=".2f">—</span> / <span data-draw="num" data-source="hard_calls" data-field="specificity" data-where="id=s2_all_union" data-fmt=".3f">—</span></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="sensitivity" data-where="id=s2_all_consensus" data-fmt=".2f">—</span> / <span data-draw="num" data-source="hard_calls" data-field="specificity" data-where="id=s2_all_consensus" data-fmt=".3f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td class="evu-see"><a href="#hard-calls">S4<span class="evu-pg" data-pg="hard-calls"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">MCC, mean per organism or pair <span class="evu-kind">post hoc</span><small>ensemble = consensus; Δ = ensemble − union</small></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=mcc_s1_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=mcc_s1_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=mcc_s1_all">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=mcc_s2_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=mcc_s2_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=mcc_s2_all">—</span></td>
+            <td class="evu-see"><a href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a><a href="#hard-calls">S4<span class="evu-pg" data-pg="hard-calls"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">MCC, pooled over all cells <span class="evu-kind">post hoc</span><small>one pooled value per model, so no paired interval</small></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s1_all_union" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s1_all_consensus" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s2_all_union" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s2_all_consensus" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td class="evu-see"><a href="#hard-calls">S4<span class="evu-pg" data-pg="hard-calls"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Glucose community growth rate, mean |log₂(pred / truth)| <span class="evu-kind">declared</span><small>ensemble = weighted mean; Δ = union − ensemble; Wilcoxon p = <span data-draw="num" data-source="effects" data-field="p" data-where="id=glucose_s2_all" data-fmt=".2f">—</span></small></td>
+            <td class="evu-na" colspan="3">pairs only</td>
+            <td><span data-draw="num" data-source="effects" data-field="union_value" data-where="id=glucose_s2_all" data-fmt=".2f">—</span></td>
+            <td><span data-draw="num" data-source="effects" data-field="ensemble_value" data-where="id=glucose_s2_all" data-fmt=".2f">—</span></td>
+            <td class="evu-dcol"><span data-draw="delta" data-source="effects" data-where="id=glucose_s2_all">—</span></td>
+            <td class="evu-see"><a href="#communities">S6<span class="evu-pg" data-pg="communities"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Co-growth inside the members’ solo growth <span class="evu-kind">post hoc</span><small>truth: <span data-draw="num" data-source="inside_or" data-field="pct" data-where="id=truth" data-fmt=".0f">—</span>%</small></td>
+            <td class="evu-na" colspan="3">pairs only</td>
+            <td><span data-draw="num" data-source="inside_or" data-field="pct" data-where="id=union" data-fmt=".0f">—</span>%</td>
+            <td><span data-draw="num" data-source="inside_or" data-field="pct" data-where="id=ens_weighted" data-fmt=".0f">—</span>%</td>
+            <td class="evu-dcol evu-na">—</td>
+            <td class="evu-see"><a href="#communities">S6<span class="evu-pg" data-pg="communities"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Emergent media found, correct of called <span class="evu-kind">declared · descriptive</span><small>truth has <span data-draw="num" data-source="interactions" data-field="truth" data-where="id=emergent" data-fmt="d">—</span>, summed over the 40 pairs</small></td>
+            <td class="evu-na" colspan="3">pairs only</td>
+            <td><span data-draw="num" data-source="interactions" data-field="union_correct" data-where="id=emergent" data-fmt="d">—</span> of <span data-draw="num" data-source="interactions" data-field="union" data-where="id=emergent" data-fmt="d">—</span></td>
+            <td><span data-draw="num" data-source="interactions" data-field="ensemble_correct" data-where="id=emergent" data-fmt="d">—</span> of <span data-draw="num" data-source="interactions" data-field="ensemble" data-where="id=emergent" data-fmt="d">—</span></td>
+            <td class="evu-dcol evu-na">—</td>
+            <td class="evu-see"><a href="#communities">S6<span class="evu-pg" data-pg="communities"></span></a></td>
+          </tr>
+          <tr class="evu-grp"><td colspan="8">The ensemble’s disagreement map: one reading each, nothing subtracted</td></tr>
+          <tr>
+            <td class="evu-m">Disagreement flags the union’s wrong calls, AUROC <span class="evu-kind">declared</span><small>0.5 is chance; n = 1 is the cleanest test</small></td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_union_s1_all" data-fmt=".2f">—</span> [<span data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_union_s1_all" data-fmt=".2f">—</span>, <span data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_union_s1_all" data-fmt=".2f">—</span>]; n = 1: <span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span> [<span data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span>, <span data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span>]</td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_union_s2_all" data-fmt=".2f">—</span> [<span data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_union_s2_all" data-fmt=".2f">—</span>, <span data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_union_s2_all" data-fmt=".2f">—</span>]</td>
+            <td class="evu-see"><a href="#disagreement">S2<span class="evu-pg" data-pg="disagreement"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">… and the ensemble consensus’s own wrong calls <span class="evu-kind">post hoc</span></td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_cons_s1_all" data-fmt=".2f">—</span> [<span data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_cons_s1_all" data-fmt=".2f">—</span>, <span data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_cons_s1_all" data-fmt=".2f">—</span>]</td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_cons_s2_all" data-fmt=".2f">—</span> [<span data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_cons_s2_all" data-fmt=".2f">—</span>, <span data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_cons_s2_all" data-fmt=".2f">—</span>]</td>
+            <td class="evu-see"><a href="#disagreement">S2<span class="evu-pg" data-pg="disagreement"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Union’s wrong calls in the cells where relatives disagree <span class="evu-kind">post hoc</span><small>cells with 0 &lt; P &lt; 1</small></td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="disagreement" data-field="union_errors_in_disagree_pct" data-where="id=s1" data-fmt=".0f">—</span>% of them, in <span data-draw="num" data-source="disagreement" data-field="disagree_pct" data-where="id=s1" data-fmt=".0f">—</span>% of cells</td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="disagreement" data-field="union_errors_in_disagree_pct" data-where="id=s2" data-fmt=".0f">—</span>% of them, in <span data-draw="num" data-source="disagreement" data-field="disagree_pct" data-where="id=s2" data-fmt=".0f">—</span>% of cells</td>
+            <td class="evu-see"><a href="#disagreement">S2<span class="evu-pg" data-pg="disagreement"></span></a></td>
+          </tr>
+          <tr>
+            <td class="evu-m">Union’s false positives: some relatives grow / none grow <span class="evu-kind">post hoc</span><small>organisms: unions of 2–8 genomes</small></td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s1_n2plus_pmid" data-fmt=".0f">—</span>% / <span data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s1_n2plus_p0" data-fmt=".0f">—</span>%</td>
+            <td class="evu-span" colspan="3"><span data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s2_all_pmid" data-fmt=".0f">—</span>% / <span data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s2_all_p0" data-fmt=".0f">—</span>%</td>
+            <td class="evu-see"><a href="#overprediction">S5<span class="evu-pg" data-pg="overprediction"></span></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="evu-take">
+      <h2>Take-aways</h2>
+      <ol>
+        <li><strong>No better point model.</strong> The primary comparison is not resolved in either stage; with truth growing on about <span data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s1_all_truth" data-fmt=".1~f">—</span> media per organism and <span data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s2_all_truth" data-fmt=".1~f">—</span> per pair, the test was underpowered, so it does not show the two are equal. <a class="evu-ref" href="#effects">S1<span class="evu-pg" data-pg="effects"></span></a> <a class="evu-ref" href="#units">S7<span class="evu-pg" data-pg="units"></span></a></li>
+        <li><strong>The ensemble’s value is its uncertainty signal.</strong> Disagreement among relatives locates unreliable calls, for the union and the consensus alike. In a community model, carry the vote P and the disagreement map alongside one network rather than replacing the network with a majority vote. <a class="evu-ref" href="#disagreement">S2<span class="evu-pg" data-pg="disagreement"></span></a></li>
+        <li><strong>Use the vote P as the probability of growth.</strong> Most of its Brier advantage over the union’s 0/1 calls is calibration; against a union recalibrated on the scored cells the margin is small but clears zero. <a class="evu-ref" href="#probability">S3<span class="evu-pg" data-pg="probability"></span></a></li>
+        <li><strong>As hard calls, a tradeoff.</strong> The consensus is more specific and less sensitive; the union errs on more media than predicting no growth anywhere would. <a class="evu-ref" href="#hard-calls">S4<span class="evu-pg" data-pg="hard-calls"></span></a></li>
+        <li><strong>The union’s excess growth is mostly inherited, and pairs add little.</strong> Most of its false positives are substrates a minority relative uses; pair co-growth is almost all the members’ solo growth, and neither approach found an emergent medium. <a class="evu-ref" href="#overprediction">S5<span class="evu-pg" data-pg="overprediction"></span></a> <a class="evu-ref" href="#communities">S6<span class="evu-pg" data-pg="communities"></span></a></li>
+        <li><strong>Next pre-declaration:</strong> a prevalence-robust primary (per-unit MCC, or Brier against a recalibrated union) and more organisms and pairs. <a class="evu-ref" href="#methods">S8<span class="evu-pg" data-pg="methods"></span></a></li>
+      </ol>
+    </div>
+
+    <p class="evu-caveat"><strong>Caveats.</strong> Truth is a model of each organism’s own genome, not measured growth. No arm used prFBA’s reaction probabilities: every growth call is plain FBA. Rows marked post hoc were chosen after the declared scores were seen. One floating-point correction after scoring lowered the declared error-flagging AUROC (organisms, <span data-draw="num" data-source="correction" data-field="frozen_scorer" data-where="id=flag_union_s1_all" data-fmt=".3f">—</span> to <span data-draw="num" data-source="correction" data-field="corrected" data-where="id=flag_union_s1_all" data-fmt=".3f">—</span>). <a class="evu-ref" href="#methods">S8<span class="evu-pg" data-pg="methods"></span></a></p>
+    <p class="evu-caveat"><strong>Key.</strong> <strong>Union</strong>: prFBA’s single union model, one 0/1 call per medium. <strong>Ensemble</strong>: one model per nearest relative (up to 8); its <strong>vote P</strong> is the weighted share of relatives that grow, and its <strong>consensus</strong> calls growth where P ≥ 0.5. The full key opens the supporting information. <a class="evu-ref" href="#key">Key<span class="evu-pg" data-pg="key"></span></a></p>
+  </section>
+
+  <section class="evu-key" id="key" aria-label="How to read the numbers">
+    <p class="evu-eyebrow">Supporting information</p>
+    <h2>How to read the numbers</h2>
+    <p>Sections S1–S8 hold the figures and tables behind each line of the executive summary. Each number comes from one of the two approaches, or compares them. A tag on its section, or on the figure or paragraph that holds it, says which.</p>
+    <dl>
+      <dt>Union</dt><dd>prFBA’s single union model. It gives one 0/1 growth call per medium. “Recalibrated” turns those calls into two probabilities, fitted on the scored cells.</dd>
+      <dt>Ensemble</dt><dd>One model per nearest relative (up to 8). Its <strong>vote P</strong> is the weighted share of relatives whose model grows, a probability. Its <strong>consensus</strong> calls growth where P ≥ 0.5, a 0/1 call. Its <strong>disagreement</strong> is min(P, 1 − P).</dd>
+      <dt>Truth</dt><dd>The model of the organism’s own genome, the reference every reading is scored against. It is not measured growth.</dd>
+    </dl>
+    <p><span class="evu-tag evu-tag-abs">Absolute · union</span><span class="evu-tag evu-tag-abs">Absolute · ensemble</span>One approach’s own score against truth, read on that score’s scale; for example, the union’s sensitivity is 0.67. Where both approaches appear side by side, each number is labelled with its model.</p>
+    <p><span class="evu-tag evu-tag-cmp">Comparison · ensemble vs union</span>A paired difference between the two approaches over the same organisms or pairs, with a 95% interval. Its label says which model’s value is subtracted from which. It is signed so that a positive value favours the ensemble: ensemble − union for a score where higher is better (Jaccard, MCC), union − ensemble for one where lower is better (Brier score, error rate, growth-rate error). Zero means no difference.</p>
+  </section>
+
+  <section class="evu-section" id="effects">
+    <div class="evu-tags"><span class="evu-tag evu-tag-cmp">Comparison · ensemble vs union</span></div>
+    <h2><span class="evu-sid">S1</span>Paired differences, with 95% intervals</h2>
+    <p>Every row is a comparison of the ensemble with the union over the same organisms or pairs. After the colon, each label says which model’s value is subtracted from which; right of zero favours the ensemble. The probability score (Brier) and the per-medium error rate clear zero; the primary Jaccard and the per-unit MCC do not. Both primary intervals cross zero: with truth growing on about <span class="evu-num" data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s1_all_truth" data-fmt=".1~f">—</span> media per organism and <span class="evu-num" data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s2_all_truth" data-fmt=".1~f">—</span> per pair, the test was underpowered, and it does not show the two are equal. The absolute values behind the rows are in the sections below: the Brier rows are differences between the Brier bars, the error-rate rows between the error rates in the hard-call table. The MCC rows are per-organism (or per-pair) differences, which is why they are not the difference of the two pooled MCCs in that table.</p>
+    <figure class="evu-fig" id="fig-effects" data-embeddable data-source="effects">
+      <figcaption>Ensemble vs union: paired differences, signed so that positive favours the ensemble</figcaption>
+      <div class="evu-legend"><span><span class="evu-dot" data-draw="sw" data-color="0"></span>declared before any model was built</span><span><span class="evu-ring" data-draw="sw" data-color="0"></span>post hoc</span></div>
+      <div class="evu-chart dash-skeleton" data-draw="forest"></div>
+      <p class="evu-note">Brier and error-rate differences are small in absolute terms because truth grows on few media. For the primary Jaccard, the smallest effect of interest was 0.02.</p>
+    </figure>
+  </section>
+
+  <section class="evu-section" id="disagreement">
+    <div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · ensemble disagreement</span><span class="evu-tag evu-tag-abs">Absolute · union errors</span></div>
+    <h2><span class="evu-sid">S2</span>Where the relatives disagree, single-model calls go wrong</h2>
+    <p>The ensemble supplies where the relatives disagree; the union supplies the wrong calls. Nothing in this section subtracts one approach from the other. The relatives disagree (0 &lt; P &lt; 1 in the ensemble’s vote) on <span class="evu-num" data-draw="num" data-source="disagreement" data-field="disagree_pct" data-where="id=s1" data-fmt=".0f">—</span>% of organism–medium cells, yet those cells hold <span class="evu-num" data-draw="num" data-source="disagreement" data-field="union_errors_in_disagree_pct" data-where="id=s1" data-fmt=".0f">—</span>% of the union model’s wrong calls. There the union’s call is wrong <span class="evu-num" data-draw="num" data-source="disagreement" data-field="union_error_rate_disagree_pct" data-where="id=s1" data-fmt=".0f">—</span>% of the time; where the relatives agree, <span class="evu-num" data-draw="num" data-source="disagreement" data-field="union_error_rate_agree_pct" data-where="id=s1" data-fmt=".1f">—</span>%. In pairs, <span class="evu-num" data-draw="num" data-source="disagreement" data-field="disagree_pct" data-where="id=s2" data-fmt=".0f">—</span>% of cells hold <span class="evu-num" data-draw="num" data-source="disagreement" data-field="union_errors_in_disagree_pct" data-where="id=s2" data-fmt=".0f">—</span>% of the union’s wrong calls.</p>
+    <figure class="evu-fig" id="fig-disagree" data-embeddable data-source="disagreement">
+      <figcaption>Share of cells where the relatives disagree, and share of the union’s wrong calls that fall in them</figcaption>
+      <div class="evu-legend"><span><span class="evu-sw" data-draw="sw" data-color="muted"></span>cells where the relatives disagree (ensemble)</span><span><span class="evu-sw" data-draw="sw" data-color="1"></span>union’s wrong calls that fall there (union)</span></div>
+      <div class="evu-chart dash-skeleton" data-draw="disagree"></div>
+    </figure>
+    <p>The AUROC measures how well the ensemble’s disagreement ranks the media where a call is wrong above those where it is right: 0.5 is chance, 1 is perfect. Ranked this way, the union’s wrong calls give an AUROC of <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_union_s1_all" data-fmt=".2f">—</span> for organisms. The cleanest test is at n = 1, where the union is one relative’s model: <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span> [<span class="evu-num" data-draw="num" data-source="aurocs" data-field="lo" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span>, <span class="evu-num" data-draw="num" data-source="aurocs" data-field="hi" data-where="id=flag_union_s1_n1" data-fmt=".2f">—</span>]. At n ≥ 2 the union’s growth set is close to the relatives’ “any grows” set, so part of the flagging there holds by construction. Disagreement also flags the ensemble consensus’s own wrong calls: <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_cons_s1_all" data-fmt=".2f">—</span> for organisms and <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=flag_cons_s2_all" data-fmt=".2f">—</span> for pairs (post hoc).</p>
+  </section>
+
+  <section class="evu-section" id="probability">
+    <h2><span class="evu-sid">S3</span>As a probability, the ensemble’s vote is close to calibrated</h2>
+    <p>Within each bin of the ensemble’s vote P, the share of cells where truth grows. A calibrated vote lands inside the shaded band. Many true growth calls sit below P = 0.5, which is why the ensemble consensus loses sensitivity.</p>
+    <figure class="evu-fig" id="fig-calibration" data-embeddable data-source="calibration">
+      <figcaption><div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · ensemble</span></div>Share of cells where truth grows, by bin of the ensemble’s vote P (post hoc)</figcaption>
+      <div class="evu-legend"><span><span class="evu-dot" data-draw="sw" data-color="0"></span>organisms</span><span><span class="evu-dot" data-draw="sw" data-color="2"></span>pairs</span><span><span class="evu-band"></span>range a calibrated vote would give</span></div>
+      <div class="evu-chart dash-skeleton" data-draw="calib"></div>
+    </figure>
+    <figure class="evu-fig" id="fig-brier" data-embeddable data-source="brier">
+      <figcaption><div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · each prediction</span></div>Brier score of each prediction against truth, lower is better (post hoc)</figcaption>
+      <div class="evu-chart dash-skeleton" data-draw="brier"></div>
+      <p class="evu-note">Each bar is one prediction’s own score: the ensemble’s vote P, the union’s 0/1 calls raw and recalibrated, and a baseline that predicts the growth prevalence everywhere. The Brier comparison at the top is the difference between the “Union: 0/1 calls, recalibrated” and “Ensemble: vote P” bars. Most of the gap between the union’s raw 0/1 calls and the vote is calibration. The recalibrated union predicts growth with probability <span class="evu-num" data-draw="num" data-source="brier" data-field="p_if_union_grows" data-where="id=s1_all_union_recal" data-fmt=".2f">—</span> where the union model grows and <span class="evu-num" data-draw="num" data-source="brier" data-field="p_if_union_no_growth" data-where="id=s1_all_union_recal" data-fmt=".3f">—</span> where it does not (organisms), fitted on the cells it is scored on.</p>
+    </figure>
+    <p><span class="evu-tag evu-tag-abs">Absolute · each prediction</span> Ranking the media where truth grows (declared), the ensemble’s vote P gives an AUROC of <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_ens_s1_all" data-fmt=".2f">—</span> [<span class="evu-num" data-draw="num" data-source="aurocs" data-field="lo" data-where="id=truth_ens_s1_all" data-fmt=".2f">—</span>, <span class="evu-num" data-draw="num" data-source="aurocs" data-field="hi" data-where="id=truth_ens_s1_all" data-fmt=".2f">—</span>] for organisms and <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_ens_s2_all" data-fmt=".2f">—</span> [<span class="evu-num" data-draw="num" data-source="aurocs" data-field="lo" data-where="id=truth_ens_s2_all" data-fmt=".2f">—</span>, <span class="evu-num" data-draw="num" data-source="aurocs" data-field="hi" data-where="id=truth_ens_s2_all" data-fmt=".2f">—</span>] for pairs; the union’s 0/1 calls give <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_union_s1_all" data-fmt=".2f">—</span> [<span class="evu-num" data-draw="num" data-source="aurocs" data-field="lo" data-where="id=truth_union_s1_all" data-fmt=".2f">—</span>, <span class="evu-num" data-draw="num" data-source="aurocs" data-field="hi" data-where="id=truth_union_s1_all" data-fmt=".2f">—</span>] and <span class="evu-num" data-draw="num" data-source="aurocs" data-field="auroc" data-where="id=truth_union_s2_all" data-fmt=".2f">—</span> [<span class="evu-num" data-draw="num" data-source="aurocs" data-field="lo" data-where="id=truth_union_s2_all" data-fmt=".2f">—</span>, <span class="evu-num" data-draw="num" data-source="aurocs" data-field="hi" data-where="id=truth_union_s2_all" data-fmt=".2f">—</span>]. These are four absolute readings; a 0/1 call can only rank media in two groups, and no paired interval was computed.</p>
+  </section>
+
+  <section class="evu-section" id="hard-calls">
+    <div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · each model</span></div>
+    <h2><span class="evu-sid">S4</span>On hard calls, a tradeoff</h2>
+    <p>The ensemble consensus is more specific and less sensitive than the union model. Its pooled MCC is higher for organisms (<span class="evu-num" data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s1_all_consensus" data-fmt=".2f">—</span> against <span class="evu-num" data-draw="num" data-source="hard_calls" data-field="mcc_pooled" data-where="id=s1_all_union" data-fmt=".2f">—</span>; two absolute readings), but the comparison organism by organism (ensemble consensus − union) is <span class="evu-num" data-draw="num" data-source="effects" data-field="estimate" data-where="id=mcc_s1_all" data-fmt="+.3f">—</span> [<span class="evu-num" data-draw="num" data-source="effects" data-field="lo" data-where="id=mcc_s1_all" data-fmt="+.2f">—</span>, <span class="evu-num" data-draw="num" data-source="effects" data-field="hi" data-where="id=mcc_s1_all" data-fmt="+.2f">—</span>]. The union model errs on more media than predicting no growth anywhere would; the consensus errs on fewer.</p>
+    <div class="evu-tablewrap" id="tbl-hardcalls" data-embeddable>
+      <table data-source="hard_calls" data-row-key="id">
+        <thead><tr><th class="evu-left" data-field="stage">Stage</th><th class="evu-left" data-field="model">Model</th><th data-field="sensitivity">Sensitivity</th><th data-field="specificity">Specificity</th><th data-field="mcc_pooled">Pooled MCC</th><th data-field="error_rate">Error rate per medium</th><th data-field="growth_set_median">Median growth set</th></tr></thead>
+        <tbody data-draw="hardtable"></tbody>
+      </table>
+    </div>
+    <p class="evu-note">Post hoc. Every row is one model’s own reading against truth; the error-rate comparison in the paired differences is the difference between the union and ensemble-consensus rows. Pooled over every organism–medium or pair–medium cell; the growth set is the media a unit grows on.</p>
+  </section>
+
+  <section class="evu-section" id="overprediction">
+    <div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · union</span></div>
+    <h2><span class="evu-sid">S5</span>Why the union over-predicts: mostly inherited, partly the merge</h2>
+    <p>A union of 2–8 genomes grows on a median of <span class="evu-num" data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s1_n2plus_union" data-fmt=".1~f">—</span> media, where truth grows on <span class="evu-num" data-draw="num" data-source="hard_calls" data-field="growth_set_median" data-where="id=s1_n2plus_truth" data-fmt=".1~f">—</span>. These are absolute readings of the union; the ensemble enters only to sort its false positives by the ensemble’s vote P on the same medium. Of the union’s false positives, <span class="evu-num" data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s1_n2plus_pmid" data-fmt=".0f">—</span>% sit where some relatives grow and others don’t (0 &lt; P &lt; 1): the merged genome inherits a minority relative’s substrate. <span class="evu-num" data-draw="num" data-source="union_fp" data-field="pct" data-where="id=s1_n2plus_p0" data-fmt=".0f">—</span>% sit where no relative grows (P = 0): combinations that exist only in the merged genome.</p>
+    <figure class="evu-fig" id="fig-fp" data-embeddable data-source="union_fp">
+      <figcaption>The union model’s false positives, by how many of the ensemble’s relatives grow on that medium (post hoc)</figcaption>
+      <div class="evu-chart dash-skeleton" data-draw="fp"></div>
+    </figure>
+  </section>
+
+  <section class="evu-section" id="communities">
+    <div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · each model</span><span class="evu-tag evu-tag-cmp">Comparison · ensemble vs union</span></div>
+    <h2><span class="evu-sid">S6</span>Communities add little beyond their members</h2>
+    <p>Absolute, for each model: in the MSCommunity pair models (equal abundances, member drains closed), <span class="evu-num" data-draw="num" data-source="inside_or" data-field="pct" data-where="id=truth" data-fmt=".0f">—</span>% of truth’s co-growth, <span class="evu-num" data-draw="num" data-source="inside_or" data-field="pct" data-where="id=union" data-fmt=".0f">—</span>% of the union’s and <span class="evu-num" data-draw="num" data-source="inside_or" data-field="pct" data-where="id=ens_weighted" data-fmt=".0f">—</span>% of the ensemble’s lies on media where at least one member grows alone. The pair stage therefore largely carries the organism stage forward, and neither approach recovers any medium where only the truth pair grows.</p>
+    <div class="evu-tablewrap" id="tbl-interactions" data-embeddable>
+      <table data-source="interactions" data-row-key="id">
+        <thead><tr><th class="evu-left" data-field="kind">Interaction</th><th class="evu-left" data-field="meaning">Meaning</th><th data-field="truth">Truth</th><th data-field="union">Union</th><th data-field="ensemble">Ensemble</th><th data-field="union_correct">Union correct</th><th data-field="ensemble_correct">Ensemble correct</th></tr></thead>
+        <tbody data-draw="itable"></tbody>
+      </table>
+    </div>
+    <p class="evu-note">Absolute counts for each model, as media summed over 40 pairs; “correct” counts the media where truth shows the same interaction. The ensemble calls an interaction when relatives holding at least half the weight show it.</p>
+    <p>Comparison, glucose community growth rate: the ensemble’s weighted mean is closer to truth than the union’s, by <span class="evu-num" data-draw="num" data-source="effects" data-field="estimate" data-where="id=glucose_s2_all" data-fmt=".3f">—</span> in mean |log₂(predicted / truth)| (union − ensemble) [<span class="evu-num" data-draw="num" data-source="effects" data-field="lo" data-where="id=glucose_s2_all" data-fmt=".3f">—</span>, <span class="evu-num" data-draw="num" data-source="effects" data-field="hi" data-where="id=glucose_s2_all" data-fmt=".3f">—</span>], but the paired Wilcoxon test gives p = <span class="evu-num" data-draw="num" data-source="effects" data-field="p" data-where="id=glucose_s2_all" data-fmt=".2f">—</span>.</p>
+  </section>
+
+  <section class="evu-section" id="units">
+    <div class="evu-tags"><span class="evu-tag evu-tag-abs">Absolute · both, side by side</span></div>
+    <h2><span class="evu-sid">S7</span>Organism by organism, neither growth set is consistently closer to truth</h2>
+    <figure class="evu-fig" id="fig-organisms" data-embeddable data-source="organisms">
+      <figcaption>Each organism’s Jaccard with truth: union (across) and ensemble consensus (up)</figcaption>
+      <div class="evu-legend"><span><span class="evu-dot" data-draw="sw" data-color="0"></span>union of 1 genome</span><span><span class="evu-dot" data-draw="sw" data-color="2"></span>2 genomes</span><span><span class="evu-dot" data-draw="sw" data-color="3"></span>3–8 genomes</span></div>
+      <div class="evu-chart dash-skeleton" data-draw="scatter"></div>
+      <p class="evu-note">Each point holds two absolute readings for one organism. Above the diagonal, the ensemble consensus is closer to truth. The primary comparison is the mean vertical distance from the diagonal. Points at the same place overlap.</p>
+    </figure>
+    <details id="all-organisms">
+      <summary>All 30 organisms (absolute readings for each model)</summary>
+      <div class="evu-tablewrap">
+        <table data-source="organisms" data-row-key="genome_id">
+          <thead><tr><th class="evu-left" data-field="genome_id">Genome</th><th class="evu-left" data-field="species">Species</th><th class="evu-left" data-field="phylum">Phylum</th><th data-field="union_genomes">Union genomes</th><th data-field="relatives_used">Relatives used</th><th data-field="truth_growth">Truth grows</th><th data-field="union_growth">Union grows</th><th data-field="consensus_growth">Ensemble consensus grows</th><th data-field="jaccard_union">Jaccard, union</th><th data-field="jaccard_consensus">Jaccard, ensemble consensus</th><th data-field="error_union">Error, union</th><th data-field="error_consensus">Error, ensemble consensus</th></tr></thead>
+          <tbody data-draw="orgtable"></tbody>
+        </table>
+      </div>
+    </details>
+    <details id="all-pairs">
+      <summary>All 40 pair communities (absolute readings for each model)</summary>
+      <div class="evu-tablewrap">
+        <table data-source="pairs" data-row-key="pair">
+          <thead><tr><th class="evu-left" data-field="pair">Pair</th><th class="evu-left" data-field="organism_a">Organism A</th><th class="evu-left" data-field="organism_b">Organism B</th><th data-field="truth_cogrowth">Truth grows</th><th data-field="union_cogrowth">Union grows</th><th data-field="consensus_cogrowth">Ensemble consensus grows</th><th data-field="jaccard_union">Jaccard, union</th><th data-field="jaccard_consensus">Jaccard, ensemble consensus</th><th data-field="glucose_truth">Glucose rate, truth</th><th data-field="glucose_union">Glucose rate, union</th><th data-field="glucose_ensemble">Glucose rate, ensemble (weighted mean)</th></tr></thead>
+          <tbody data-draw="pairtable"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <details class="evu-section" id="methods">
+    <summary><span class="evu-sid">S8</span>How the pilot was run, its limits, and one correction</summary>
+    <h3>Design</h3>
+    <ul class="evu-list">
+      <li>Population: 30 bacteria from the prFBA GEM flux harness, 10 for each size of prFBA’s exact-tie genome selection (1, 2 and 3–8 genomes), drawn by hash.</li>
+      <li>Truth: the harness’s GEM of each organism’s own genome. Union: the GEM of prFBA’s self-excluded V4 union of genomes, the model the production pipeline builds.</li>
+      <li>Ensemble: one GEM per nearest relative (up to 8, by prFBA’s identity kernel, the union’s genomes included), weighted by the kernel and renormalised over relatives whose models pass the harness’s gates. Every model was built the same way, with the organism’s own template; one truth model rebuilt this way matched the harness exactly.</li>
+      <li>Readout: growth (above 1e-5) on the harness’s 323 scored Biolog media. P is the weighted share of relatives whose model grows; the consensus calls growth at P ≥ 0.5.</li>
+      <li>Communities: 40 hash-ranked pairs built as MSCommunity models with equal abundances, member drains closed and kinetic rows non-binding. Every combination of the two organisms’ relatives was solved, weighted by the product of their weights.</li>
+      <li>Probabilities: no arm used prFBA’s reaction probabilities. The union, truth and relatives’ models carry none, and every growth and co-growth call is plain FBA (glucose rates: plain pFBA), as in the production pipeline. prFBA’s weighting could not change a growth call anyway: it holds biomass at 95% of the plain maximum and only re-weights the fluxes that carry it.</li>
+      <li>Statistics: paired differences with bootstrap 95% intervals over organisms or pairs; AUROCs with intervals from resampling whole organisms or pairs.</li>
+      <li>Compute: all on CPU (Gurobi) on one workstation. Gapfilling is a mixed-integer program with no GPU path, and the batched GPU LP solver mis-called growth on these models.</li>
+    </ul>
+    <h3>Limits</h3>
+    <ul class="evu-list">
+      <li>Truth is a model of the organism’s own genome built by the same pipeline, not measured growth.</li>
+      <li>V4 selections only; organisms recur across pairs; the ensemble is cut at 8 relatives.</li>
+      <li>With kinetic rows off and equal abundances, the community readout is stoichiometric feasibility, not composition.</li>
+      <li>Post-hoc measures were chosen after the declared scores were seen, some after a review of them.</li>
+    </ul>
+    <h3>Correction after scoring</h3>
+    <p class="evu-note">A vote that every relative supports could sum to 0.9999999999999999, and one that half the weight supports to just under 0.5. All scores now round P to 9 decimals. Declared values that moved:</p>
+    <div class="evu-tablewrap" id="tbl-correction">
+      <table data-source="correction" data-row-key="id">
+        <thead><tr><th class="evu-left" data-field="metric">Measure</th><th class="evu-left" data-field="reading">Reading</th><th data-field="frozen_scorer">Frozen scorer</th><th data-field="corrected">Corrected</th></tr></thead>
+        <tbody data-draw="corrtable"></tbody>
+      </table>
+    </div>
+  </details>
+</article>
+<script src="app.js"></script>
