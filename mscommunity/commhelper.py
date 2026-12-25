@@ -55,14 +55,28 @@ def _stoichiometry(rxn):
     return {met.id: float(coef) for met, coef in rxn.metabolites.items()}
 
 
-def _merge_shared_ids(rxn_versions, met_versions, shared_bounds):
+def _probability(rxn):
+    """A reaction's probability note (notes["probability"], read by MSProbability.prFBA) as a
+    float, or None when it carries none."""
+    value = (rxn.notes or {}).get("probability")
+    if _missing(value):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _merge_shared_ids(rxn_versions, met_versions, shared_bounds, member_probabilities=False):
     """Settle every id that more than one member brings (the shared e0 exchanges and metabolites).
 
     `rxn_versions` / `met_versions` map each final id to [(member id, object), ...] in member order;
-    the first object is the one the community keeps. Returns a JSON-able record of what differed and
-    what was done about it (also stored on the community as notes["shared_id_merge"])."""
-    record = {"rule": shared_bounds, "bounds": {}, "stoichiometry": {}, "formula": {}, "charge": {},
-              "filled": {"formula": [], "charge": []}}
+    the first object is the one the community keeps. With `member_probabilities`, a shared reaction
+    takes the highest of the members' probability notes. Returns a JSON-able record of what differed
+    and what was done about it (also stored on the community as notes["shared_id_merge"])."""
+    record = {"rule": shared_bounds, "member_probabilities": bool(member_probabilities), "bounds": {},
+              "stoichiometry": {}, "formula": {}, "charge": {}, "probability": {},
+              "filled": {"formula": [], "charge": [], "probability": []}}
     for rid, versions in rxn_versions.items():
         if len(versions) < 2:
             continue
@@ -78,6 +92,22 @@ def _merge_shared_ids(rxn_versions, met_versions, shared_bounds):
                 kept.bounds = (min(r.lower_bound for _, r in versions), max(r.upper_bound for _, r in versions))
             entry["kept"] = list(kept.bounds)
             record["bounds"][rid] = entry
+        if not (member_probabilities and same_stoich):
+            continue
+        given = [(mid, _probability(r)) for mid, r in versions]
+        given = [(mid, p) for mid, p in given if p is not None]
+        if given:
+            # the community has one copy of the reaction, which any member that encodes it can run:
+            # it takes the highest of the members' probabilities, as a reaction takes the highest
+            # probability among its genes; a member without a note does not disagree
+            best = max(p for _, p in given)
+            if len({p for _, p in given}) > 1:
+                record["probability"][rid] = {"members": [[mid, p] for mid, p in given], "kept": best}
+            if _probability(kept) != best:
+                if _probability(kept) is None:
+                    record["filled"]["probability"].append(rid)
+                kept.notes["probability"] = str(best)
+                kept.probability = best
     for mid_, versions in met_versions.items():
         if len(versions) < 2:
             continue
@@ -114,12 +144,17 @@ def _warn_merge(record, community_id):
             logger.warning("%s: %d shared metabolites have different %ss in different members; the one of "
                            "the first member that sets it is kept. %s", community_id, len(record[attr]), attr,
                            quote({mid: dict(v) for mid, v in record[attr].items()}))
+    if record["probability"]:
+        # expected whenever members come from different genomes, so not a warning
+        logger.info("%s: %d reaction ids that several members share carry different probabilities in "
+                    "different members; each takes the highest. %s", community_id, len(record["probability"]),
+                    quote({rid: dict(e["members"]) for rid, e in record["probability"].items()}))
 
 
 def build_from_species_models(org_models, model_id=None, name=None, abundances=None, standardize=False, MSmodel = False,
                               commkinetics=True, copy_models=True, climit=None, o2limit=None, printing=False,
                               build_solver="glpk", final_solver=None, check_energy_cycles=True,
-                              shared_bounds="union"):
+                              shared_bounds="union", member_probabilities=False):
     """Merges the input list of single species metabolic models into a community metabolic model
 
     Parameters
@@ -148,6 +183,12 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
         differ between members. An exchange bound is a property of the environment, not of one
         member: a member-specific uptake capacity belongs on that member's transporter, and the
         community medium is best set explicitly after the merge.
+    member_probabilities: bool, default False. True for members built from probabilistic genomes
+        (prFBA), whose reactions carry notes["probability"]: each shared reaction then takes the
+        highest of its members' probabilities (below). False, for members built from ordinary
+        genomes, merges as before: nothing reads or writes a probability, and a shared reaction
+        keeps the first member's notes like the rest of its properties. True with no member
+        reaction carrying a probability logs a warning.
 
     Every other property of a shared id comes from the first member (in `org_models` order) that has
     it: the reaction object, its stoichiometry and name, and the metabolite object with its name. A
@@ -155,6 +196,24 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     it. A warning names shared reactions whose stoichiometry differs between members (the first is
     kept, the others dropped) and shared metabolites whose members set different formulas or charges.
     What was reconciled is recorded in `model.notes["shared_id_merge"]`.
+
+    Reaction probabilities (prFBA's `notes["probability"]`, also set as the `probability` attribute)
+    stay with each member's reactions through the merge, so MSProbability.prFBA on the community
+    weights every member reaction exactly as that member's own prFBA does: a member reaction keeps
+    its object, notes and attributes and only gains the member's compartment index in its id
+    (rxn00001_c0 of member 2 becomes rxn00001_c2), and it keeps its "rxn" prefix. That holds with
+    either value of `member_probabilities`; the keyword governs only the shared reactions.
+
+    With member_probabilities=True, a shared reaction (one wholly in e0) exists once in the
+    community, and any member that encodes it can run it, so it takes the highest probability among
+    the members that set one, as a reaction takes the highest probability among its genes; with one
+    copy per member the minimization would route the flux through the cheapest copy, which gives the
+    same cost. A member without a note does not disagree, and a reaction no member sets stays
+    without one (prFBA's `missing_probability` then applies, as it would to each member alone).
+    Shared ids whose members set different values are recorded in
+    notes["shared_id_merge"]["probability"]; ids the first member left unset are in
+    ["filled"]["probability"]. A shared id whose stoichiometry differs between members is not one
+    reaction, and the first member's probability stands with the first member's reaction.
 
     Returns
     -------
@@ -327,7 +386,12 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     # decide -- in the order the sorted reactions first touch them, which is the row
     # order add_reactions has always produced; metabolites no reaction uses follow,
     # sorted by id.
-    merge_record = _merge_shared_ids(rxn_versions, met_versions, shared_bounds)
+    if member_probabilities and not any(_probability(rxn) is not None
+                                        for versions in rxn_versions.values() for _, rxn in versions):
+        logger.warning("%s: member_probabilities=True, but no member reaction carries notes['probability'];"
+                       " nothing to reconcile (members built from ordinary genomes need the default False).",
+                       model_id or "+".join([model.id for model in models]))
+    merge_record = _merge_shared_ids(rxn_versions, met_versions, shared_bounds, member_probabilities)
     _warn_merge(merge_record, model_id or "+".join([model.id for model in models]))
     reactions = sorted((versions[0][1] for versions in rxn_versions.values()), key=lambda r: r.id)
     row_order = {}

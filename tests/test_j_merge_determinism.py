@@ -190,3 +190,71 @@ def test_members_without_shared_ids_merge_without_a_warning(caplog):
         model = _merge([a, b])
     assert not [r for r in caplog.records if r.name == LOGGER and "share" in r.getMessage()]
     assert model.notes["shared_id_merge"]["bounds"] == {}
+
+
+# --- member probabilities (prFBA's notes["probability"]) -------------------------------------------
+
+SHARED_RXN = "rxn90000_e0"     # a reaction wholly in e0, which the community holds once
+
+
+def _with_probabilities(model, p_shared, p_member):
+    """Annotate as prfba_objective.set_reaction_probabilities does (note as str, attribute as float):
+    every transporter gets p_member, and a shared e0 reaction (glucose -> acetate) gets p_shared
+    (None: no note, like a gapfilled reaction)."""
+    shared = Reaction(SHARED_RXN, lower_bound=0, upper_bound=1000)
+    shared.add_metabolites({model.metabolites.get_by_id(f"{_nutrient(0)}_e0"): -1,
+                            model.metabolites.get_by_id(f"{ACETATE}_e0"): 1})
+    model.add_reactions([shared])
+    for rxn in model.reactions:
+        p = p_shared if rxn.id == SHARED_RXN else p_member if rxn.id.startswith("rxn") else None
+        if p is not None:
+            rxn.probability, rxn.notes["probability"] = p, str(p)
+    return model
+
+
+def test_member_probabilities_are_off_by_default():
+    a, b = _with_probabilities(_kp_like(), 0.2, 0.3), _with_probabilities(_bt_like(), 0.9, 0.7)
+    model = _merge([a, b])
+    # the shared reaction is the first member's object, note and all, as before the keyword existed
+    assert model.reactions.get_by_id(SHARED_RXN).notes["probability"] == "0.2"
+    record = model.notes["shared_id_merge"]
+    assert record["member_probabilities"] is False
+    assert record["probability"] == {} and record["filled"]["probability"] == []
+
+
+def test_member_probabilities_keep_each_members_own_and_give_a_shared_reaction_the_highest(caplog):
+    a, b = _with_probabilities(_kp_like(), 0.2, 0.3), _with_probabilities(_bt_like(), 0.9, 0.7)
+    with caplog.at_level(logging.WARNING, logger=LOGGER):
+        model = _merge([a, b], member_probabilities=True)
+    assert not [r for r in caplog.records if "probabilit" in r.getMessage()]   # not a warning
+    # each member's own reactions keep that member's probability, under the member's index
+    assert model.reactions.get_by_id("rxn10000_c1").notes["probability"] == "0.3"
+    assert model.reactions.get_by_id("rxn10000_c2").notes["probability"] == "0.7"
+    assert model.reactions.get_by_id("rxn10000_c2").probability == 0.7
+    # the shared reaction takes the highest, whatever the member order
+    for order in ([a, b], [b, a]):
+        shared = _merge(order, member_probabilities=True).reactions.get_by_id(SHARED_RXN)
+        assert float(shared.notes["probability"]) == 0.9 and shared.probability == 0.9
+    record = model.notes["shared_id_merge"]
+    assert record["probability"][SHARED_RXN] == {"members": [["memA", 0.2], ["memB", 0.9]], "kept": 0.9}
+    # the inputs are untouched
+    assert a.reactions.get_by_id(SHARED_RXN).notes["probability"] == "0.2"
+
+
+def test_a_member_without_a_note_does_not_disagree():
+    a, b = _with_probabilities(_kp_like(), None, 0.3), _with_probabilities(_bt_like(), 0.6, 0.7)
+    model = _merge([a, b], member_probabilities=True)
+    assert float(model.reactions.get_by_id(SHARED_RXN).notes["probability"]) == 0.6
+    record = model.notes["shared_id_merge"]
+    assert record["probability"] == {} and record["filled"]["probability"] == [SHARED_RXN]
+    # no member sets one: it stays without a note (prFBA's missing_probability applies)
+    c, d = _with_probabilities(_kp_like(), None, 0.3), _with_probabilities(_bt_like(), None, 0.7)
+    assert "probability" not in _merge([c, d], member_probabilities=True).reactions.get_by_id(SHARED_RXN).notes
+
+
+def test_member_probabilities_on_members_without_any_warns_and_changes_nothing(caplog):
+    with caplog.at_level(logging.WARNING, logger=LOGGER):
+        on = _merge([_kp_like(), _bt_like()], member_probabilities=True)
+    assert "no member reaction carries notes['probability']" in " ".join(r.getMessage() for r in caplog.records)
+    off = _merge([_kp_like(), _bt_like()])
+    assert _fingerprint(on) == _fingerprint(off)
