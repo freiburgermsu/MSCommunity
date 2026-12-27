@@ -4,6 +4,7 @@ from modelseedpy.fbapkg.mspackagemanager import MSPackageManager
 from modelseedpy.core.msmodelutl import MSModelUtil
 from modelseedpy.core.fbahelper import FBAHelper
 from cobra import Model, Reaction, Metabolite
+from mscommunity import commpools
 from optlang import Constraint, Objective
 from cobra.medium import minimal_medium
 # from commscores import GEMCompatibility
@@ -154,7 +155,8 @@ def _warn_merge(record, community_id):
 def build_from_species_models(org_models, model_id=None, name=None, abundances=None, standardize=False, MSmodel = False,
                               commkinetics=True, copy_models=True, climit=None, o2limit=None, printing=False,
                               build_solver="glpk", final_solver=None, check_energy_cycles=True,
-                              shared_bounds="union", member_probabilities=False):
+                              shared_bounds="union", member_probabilities=False,
+                              confine_cell_bound=False):
     """Merges the input list of single species metabolic models into a community metabolic model
 
     Parameters
@@ -215,6 +217,17 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     ["filled"]["probability"]. A shared id whose stoichiometry differs between members is not one
     reaction, and the first member's probability stands with the first member's reaction.
 
+    confine_cell_bound: bool, default False. The members share one extracellular compartment, so
+        every species in it is tradeable between them. Reconstruction templates place a few
+        membrane-integral species there -- the quinone/quinol carriers and cytochrome c -- which no
+        transporter moves between cells, and in a community those become a shared pool that carries
+        electrons from one member to another (mscommunity.commpools). True moves them into each
+        member before the merge, so each member keeps its own; the member's enzymes are unchanged
+        apart from the compartment, and the carrier's transporters and exchange go. What was moved
+        is recorded per member in model.notes["confined_cell_bound"]. False leaves the members as
+        they are and only warns when such a pool is found, so that no existing pipeline changes
+        under it; the warning names the compounds and this keyword.
+
     Returns
     -------
     Cobra.Model for the desired Community
@@ -227,6 +240,15 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     # construct the new model
     models = [mdl.copy() for mdl in org_models] #if not standardize else GEMCompatibility.standardize(
         #org_models, exchanges=True, conflicts_file_name='exchanges_conflicts.json')
+    # cell-bound species, while each member still has its own extracellular compartment: after the
+    # merge they are one shared pool and the member they belonged to can no longer be told
+    confined = {}
+    if confine_cell_bound:
+        for mdl in models:
+            rep = commpools.confine_cell_bound(mdl, printing=printing)
+            if rep["compounds"]:  confined[mdl.id] = rep
+    else:
+        commpools.warn_cell_bound(models)
     biomass_indices = []
     biomass_index = minimal_biomass_index = 2
     # Every object a member brings, by its final (renamed) id, in member order; the first is kept.
@@ -413,6 +435,7 @@ def build_from_species_models(org_models, model_id=None, name=None, abundances=N
     elif hasattr(newutl.model, "notes"):
         newutl.model.notes.update({"member_biomass_cpds": member_biomasses, "modelIndex_names": model_tracking})
     newutl.model.notes["shared_id_merge"] = merge_record
+    if confined:  newutl.model.notes["confined_cell_bound"] = confined
     # print([cons.name for cons in newutl.model.constraints])
 
     # Cross-feeding can only happen through a shared extracellular compartment.
